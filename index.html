@@ -7,7 +7,7 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
-      background: radial-gradient(circle at top, #0f172a 0%, #020617 65%, #000000 100%);
+      background: radial-gradient(circle at 50% 35%, #111c33 0%, #050914 60%, #02040a 100%);
       color: #e0f7fa;
       height: 100dvh;
       width: 100vw;
@@ -16,7 +16,7 @@
       align-items: center;
       justify-content: space-between;
       overflow: hidden;
-      padding: 14px 16px;
+      padding: 12px 16px;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -24,10 +24,10 @@
     body::before {
       content: "";
       position: fixed;
-      width: 420px;
-      height: 420px;
+      width: 380px;
+      height: 380px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(0, 229, 255, 0.12) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.14) 0%, transparent 70%);
       top: 42%;
       left: 50%;
       transform: translate(-50%, -50%);
@@ -35,7 +35,7 @@
       z-index: 0;
     }
     body.boss-mode::before {
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.22) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, transparent 70%);
     }
 
     #startOverlay {
@@ -51,19 +51,19 @@
       gap: 18px;
       padding: 24px;
     }
-    #startOverlay h1 { font-size: 1.75rem; color: #00e5ff; letter-spacing: 1.2px; }
-    #startOverlay .tagline { color: #7dd3fc; font-size: 0.86rem; letter-spacing: 2.5px; text-transform: uppercase; }
-    #startOverlay p { color: #cbd5e1; font-size: 0.96rem; max-width: 340px; line-height: 1.55; }
+    #startOverlay h1 { font-size: 1.7rem; color: #00e5ff; letter-spacing: 1.2px; }
+    #startOverlay .tagline { color: #7dd3fc; font-size: 0.85rem; letter-spacing: 2.5px; text-transform: uppercase; }
+    #startOverlay p { color: #cbd5e1; font-size: 0.95rem; max-width: 330px; line-height: 1.55; }
     .start-btn {
       background: linear-gradient(135deg, #00e5ff, #2563eb);
       color: #ffffff;
       border: none;
-      padding: 16px 44px;
+      padding: 15px 42px;
       border-radius: 50px;
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 0 36px rgba(0, 229, 255, 0.5);
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.45);
     }
 
     .top-bar {
@@ -76,7 +76,7 @@
       gap: 8px;
       z-index: 10;
     }
-    .brand { font-weight: 800; font-size: 0.88rem; color: #00e5ff; letter-spacing: 0.8px; }
+    .brand { font-weight: 800; font-size: 0.86rem; color: #00e5ff; letter-spacing: 0.8px; }
     .lang-btns { display: flex; gap: 5px; }
     .lang-btns button {
       background: rgba(255, 255, 255, 0.07);
@@ -97,8 +97,17 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      gap: 14px;
+      gap: 12px;
       z-index: 5;
+    }
+
+    .emo-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 26px;
     }
 
     .emo-body {
@@ -106,105 +115,171 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      transition: transform 0.25s ease;
+      transform-origin: bottom center;
+      transition: transform 0.35s ease;
     }
 
-    .headphones {
+    .hp-band {
       position: absolute;
-      top: 48px;
-      width: min(322px, 88vw);
-      height: 76px;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(268px, 74vw);
+      height: 54px;
+      border: 10px solid #1f2937;
+      border-bottom: none;
+      border-radius: 140px 140px 0 0;
+      box-shadow: inset 0 3px 6px rgba(255,255,255,0.12), 0 -4px 12px rgba(0,0,0,0.6);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hp-band::after {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 7px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #334155, #475569, #334155);
+    }
+
+    .hp-cups {
+      position: absolute;
+      top: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(298px, 82vw);
+      height: 82px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       pointer-events: none;
-      z-index: 1;
+      z-index: 2;
     }
-    .ear-cup {
+    .hp-cup {
       width: 24px;
-      height: 76px;
-      background: linear-gradient(180deg, #1e293b, #0f172a);
+      height: 82px;
+      background: linear-gradient(180deg, #334155 0%, #111827 50%, #0f172a 100%);
+      border-radius: 14px;
       border: 2px solid #00e5ff;
-      border-radius: 12px;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.45), inset 0 0 8px rgba(0, 229, 255, 0.25);
     }
-    .boss-mode .ear-cup { border-color: #fbbf24; box-shadow: 0 0 18px rgba(251, 191, 36, 0.55); }
+    .boss-mode .hp-cup {
+      border-color: #fbbf24;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.45), inset 0 0 8px rgba(251, 191, 36, 0.2);
+    }
 
-    .emo-head {
+    .emo-head-shell {
       position: relative;
-      width: min(296px, 80vw);
-      height: min(218px, 56vw);
-      background: radial-gradient(circle at 30% 20%, #0f172a 0%, #000000 58%);
-      border: 5px solid #334155;
-      border-radius: 44px;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.9), inset 0 0 32px rgba(0, 229, 255, 0.12);
+      width: min(256px, 70vw);
+      height: min(176px, 48vw);
+      background: linear-gradient(160deg, #2d3748 0%, #111827 45%, #090d16 100%);
+      border-radius: 42px;
+      padding: 10px;
+      box-shadow:
+        0 18px 34px rgba(0, 0, 0, 0.85),
+        inset 0 2px 4px rgba(255, 255, 255, 0.16),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.7);
+      z-index: 3;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .emo-head-shell.holding {
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.55), inset 0 0 14px rgba(251, 191, 36, 0.35);
+    }
+
+    .emo-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 45%, #0b1220 0%, #000000 72%);
+      border-radius: 32px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      z-index: 2;
-      cursor: pointer;
-      touch-action: manipulation;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.95);
     }
-    .emo-head.holding {
-      border-color: #fbbf24;
-      box-shadow: 0 0 36px rgba(251, 191, 36, 0.45), inset 0 0 32px rgba(251, 191, 36, 0.2);
-    }
-    .boss-mode .emo-head {
-      border-color: #92400e;
-      box-shadow: 0 18px 50px rgba(251, 191, 36, 0.28), inset 0 0 34px rgba(251, 191, 36, 0.16);
+    .emo-screen::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 100%);
+      border-radius: 32px 32px 0 0;
+      pointer-events: none;
+      z-index: 5;
     }
 
     .face-eyes {
       display: flex;
-      gap: 40px;
+      gap: 36px;
       align-items: center;
       justify-content: center;
       pointer-events: none;
+      z-index: 2;
     }
     .eye {
-      width: 66px;
-      height: 80px;
+      position: relative;
+      width: 58px;
+      height: 62px;
       background: #00e5ff;
-      border-radius: 28px;
-      box-shadow: 0 0 28px rgba(0, 229, 255, 0.9), inset 0 0 14px #ffffff;
-      animation: blink 4.4s infinite;
+      border-radius: 22px;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.85), inset 0 -4px 10px rgba(0, 120, 180, 0.35);
+      animation: emoBlink 4.8s infinite;
       transition: all 0.25s ease;
+    }
+    .eye::after {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 11px;
+      width: 14px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 50%;
     }
     .listening .eye {
       background: #00e676;
-      box-shadow: 0 0 32px rgba(0, 230, 118, 0.92), inset 0 0 14px #ffffff;
-      transform: scale(1.06);
+      box-shadow: 0 0 28px rgba(0, 230, 118, 0.9);
+      height: 66px;
     }
     .speaking .eye {
       background: #38bdf8;
-      box-shadow: 0 0 34px rgba(56, 189, 248, 0.96), inset 0 0 16px #ffffff;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.95);
     }
     .boss-mode .eye {
       background: #fbbf24;
-      box-shadow: 0 0 32px rgba(251, 191, 36, 0.92), inset 0 0 14px #fffbeb;
+      box-shadow: 0 0 26px rgba(251, 191, 36, 0.9);
     }
     .boss-mode.listening .eye {
-      background: #f472b6;
-      box-shadow: 0 0 34px rgba(244, 114, 182, 0.95), inset 0 0 14px #fff;
+      background: #fde047;
+      box-shadow: 0 0 30px rgba(253, 224, 71, 0.92);
     }
 
     .mouth {
       display: flex;
       align-items: center;
-      gap: 6px;
-      height: 22px;
-      margin-top: 18px;
+      gap: 5px;
+      height: 16px;
+      margin-top: 14px;
       pointer-events: none;
+      z-index: 2;
     }
     .bar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       background: #00e5ff;
-      border-radius: 6px;
+      border-radius: 5px;
+      opacity: 0.75;
     }
-    .listening .bar { background: #00e676; animation: pulseListen 1s infinite ease-in-out alternate; }
-    .speaking .bar { animation: wave 0.42s infinite ease-in-out alternate; }
+    .listening .bar { background: #00e676; height: 6px; opacity: 0.9; }
+    .speaking .bar { opacity: 1; animation: wave 0.4s infinite ease-in-out alternate; }
     .boss-mode .bar { background: #fbbf24; }
     .speaking .bar:nth-child(2) { animation-delay: 0.08s; }
     .speaking .bar:nth-child(3) { animation-delay: 0.16s; }
@@ -219,99 +294,147 @@
       align-items: center;
       justify-content: center;
       background: #000000;
-      gap: 8px;
-      z-index: 4;
-      animation: popIn 0.25s ease;
-      padding: 12px;
+      gap: 6px;
+      z-index: 6;
+      padding: 10px;
       text-align: center;
       pointer-events: none;
     }
-    .screen-scene.show { display: flex; }
-    .scene-emoji {
-      font-size: 4.6rem;
-      line-height: 1;
-      animation: sceneFloat 0.85s infinite ease-in-out alternate;
-    }
-    .scene-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #80deea;
-      letter-spacing: 0.4px;
-    }
+    .screen-scene.show { display: flex; animation: popIn 0.22s ease; }
+    .scene-emoji { font-size: 4.1rem; line-height: 1; }
+    .scene-label { font-size: 0.82rem; font-weight: 700; color: #80deea; letter-spacing: 0.4px; }
     .boss-mode .scene-label { color: #fde68a; }
 
-    .torso-row {
+    .bullet-fx {
+      position: absolute;
+      top: 50%;
+      left: -40px;
+      font-size: 2.2rem;
+      transform: translateY(-50%);
+      display: none;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .bullet-fx.fire {
+      display: block;
+      animation: bulletFly 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .emo-neck {
+      width: 68px;
+      height: 10px;
+      background: linear-gradient(180deg, #0b1120, #1e293b);
+      margin-top: -2px;
+      z-index: 2;
+    }
+
+    .emo-lower {
+      position: relative;
       display: flex;
       align-items: flex-start;
       justify-content: center;
-      gap: 10px;
-      margin-top: -6px;
-      z-index: 1;
+      margin-top: -2px;
+      z-index: 2;
     }
-    .arm {
-      width: 24px;
-      height: 54px;
-      background: #1e293b;
-      border: 2px solid #475569;
-      border-radius: 14px;
-      margin-top: 8px;
-      transform-origin: top center;
-    }
-    .torso-core {
-      width: 116px;
-      height: 36px;
-      background: #0f172a;
-      border: 2px solid #475569;
-      border-radius: 0 0 22px 22px;
+
+    .emo-torso {
+      position: relative;
+      width: 112px;
+      height: 44px;
+      background: linear-gradient(180deg, #1f2937 0%, #0f172a 100%);
+      border-radius: 14px 14px 26px 26px;
+      border-top: 2px solid #334155;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.7), inset 0 2px 6px rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       touch-action: manipulation;
     }
-    .legs-row {
+    .chest-led {
+      width: 28px;
+      height: 6px;
+      border-radius: 6px;
+      background: #00e5ff;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+      pointer-events: none;
+    }
+    .boss-mode .chest-led {
+      background: #fbbf24;
+      box-shadow: 0 0 10px rgba(251, 191, 36, 0.8);
+    }
+
+    .emo-arm {
+      width: 22px;
+      height: 48px;
+      background: linear-gradient(180deg, #334155 0%, #111827 100%);
+      border-radius: 12px;
+      margin-top: 2px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.12);
+      transform-origin: top center;
+    }
+    .emo-arm.left { margin-right: -4px; transform: rotate(10deg); }
+    .emo-arm.right { margin-left: -4px; transform: rotate(-10deg); }
+
+    .emo-feet {
       display: flex;
-      gap: 32px;
+      gap: 24px;
       margin-top: -6px;
+      z-index: 1;
     }
-    .leg {
-      width: 34px;
+    .emo-foot {
+      width: 44px;
       height: 22px;
-      background: #1e293b;
-      border: 2px solid #475569;
-      border-radius: 10px 10px 16px 16px;
+      background: linear-gradient(180deg, #334155 0%, #0f172a 100%);
+      border-radius: 10px 10px 8px 8px;
+      border-bottom: 4px solid #00e5ff;
+      box-shadow: 0 8px 14px rgba(0, 0, 0, 0.75);
+    }
+    .boss-mode .emo-foot { border-bottom-color: #fbbf24; }
+
+    .desk-shadow {
+      width: 170px;
+      height: 16px;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 0%, transparent 72%);
+      margin-top: -4px;
     }
 
-    .emo-body.bounce { animation: bodyBounce 0.55s infinite ease-in-out alternate; }
-    .emo-body.dance { animation: bodyDance 0.45s infinite ease-in-out alternate; }
-    .emo-body.dance .arm.left { animation: armWaveL 0.45s infinite alternate; }
-    .emo-body.dance .arm.right { animation: armWaveR 0.45s infinite alternate; }
-    .emo-body.happy-jump { animation: happyJump 0.48s 4 ease-in-out; }
-    .emo-body.sleep-bob { animation: sleepBob 2.2s infinite ease-in-out alternate; }
-    .emo-body.tickle-shake { animation: tickleShake 0.14s infinite ease-in-out; }
-    .emo-body.tickle-shake .arm.left { animation: armWaveL 0.14s infinite alternate; }
-    .emo-body.tickle-shake .arm.right { animation: armWaveR 0.14s infinite alternate; }
-    .emo-body.sad-drop { animation: sadDrop 1.2s ease-in-out forwards; }
+    .emo-body.dance { animation: bodyDance 0.45s 6 ease-in-out alternate; }
+    .emo-body.dance .emo-arm.left { animation: armWaveL 0.45s 6 alternate; }
+    .emo-body.dance .emo-arm.right { animation: armWaveR 0.45s 6 alternate; }
+    .emo-body.happy-jump { animation: happyJump 0.45s 2 ease-in-out; }
+    .emo-body.tickle-once { animation: tickleOnce 0.16s 5 ease-in-out; }
+    .emo-body.shot-tilt { animation: shotTilt 2.6s ease-out forwards; }
+    .emo-body.sad-drop { animation: sadDrop 0.8s ease-out forwards; }
 
-    @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
-    @keyframes wave { from { height: 6px; } to { height: 22px; } }
-    @keyframes pulseListen { from { height: 5px; } to { height: 14px; } }
-    @keyframes popIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes sceneFloat { from { transform: translateY(4px) scale(0.96); } to { transform: translateY(-6px) scale(1.06); } }
-    @keyframes bodyBounce { from { transform: translateY(0); } to { transform: translateY(-7px); } }
-    @keyframes bodyDance { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-10px); } }
-    @keyframes armWaveL { from { transform: rotate(15deg); } to { transform: rotate(55deg); } }
-    @keyframes armWaveR { from { transform: rotate(-15deg); } to { transform: rotate(-55deg); } }
-    @keyframes happyJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-    @keyframes sleepBob { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
-    @keyframes tickleShake {
-      0% { transform: translate(0, 0) rotate(0deg); }
-      25% { transform: translate(-6px, -4px) rotate(-5deg); }
-      50% { transform: translate(6px, -2px) rotate(5deg); }
-      75% { transform: translate(-5px, -5px) rotate(-4deg); }
-      100% { transform: translate(0, 0) rotate(0deg); }
+    @keyframes emoBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+    @keyframes wave { from { height: 5px; } to { height: 16px; } }
+    @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes bodyDance { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-8px); } }
+    @keyframes armWaveL { from { transform: rotate(10deg); } to { transform: rotate(48deg); } }
+    @keyframes armWaveR { from { transform: rotate(-10deg); } to { transform: rotate(-48deg); } }
+    @keyframes happyJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+    @keyframes tickleOnce {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-5deg) translateX(-4px); }
+      75% { transform: rotate(5deg) translateX(4px); }
     }
-    @keyframes sadDrop { from { transform: translateY(0) scale(1); } to { transform: translateY(8px) scale(0.96); } }
+    @keyframes bulletFly {
+      0% { left: -40px; opacity: 1; }
+      70% { left: 48%; opacity: 1; }
+      100% { left: 50%; opacity: 0; transform: translateY(-50%) scale(2.4); }
+    }
+    @keyframes shotTilt {
+      0% { transform: rotate(0deg) translateY(0); }
+      12% { transform: rotate(-22deg) translateX(-14px) translateY(4px); }
+      30% { transform: rotate(-28deg) translateX(-16px) translateY(8px); }
+      78% { transform: rotate(-26deg) translateX(-14px) translateY(6px); }
+      100% { transform: rotate(0deg) translateX(0) translateY(0); }
+    }
+    @keyframes sadDrop { from { transform: translateY(0); } to { transform: translateY(6px); } }
 
     .status-badge {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.8px;
       padding: 5px 14px;
@@ -323,14 +446,14 @@
     .boss-mode .status-badge { background: rgba(251, 191, 36, 0.18); color: #fbbf24; }
 
     .reply-box {
-      max-width: 580px;
+      max-width: 560px;
       width: 100%;
       text-align: center;
       font-size: 0.96rem;
-      line-height: 1.52;
+      line-height: 1.5;
       color: #f8fafc;
       padding: 0 12px;
-      min-height: 54px;
+      min-height: 52px;
     }
 
     .wa-link {
@@ -343,8 +466,8 @@
       font-weight: 800;
       padding: 13px;
       border-radius: 40px;
-      font-size: 0.96rem;
-      box-shadow: 0 0 24px rgba(37, 211, 102, 0.38);
+      font-size: 0.95rem;
+      box-shadow: 0 0 22px rgba(37, 211, 102, 0.35);
       z-index: 10;
     }
   </style>
@@ -354,7 +477,7 @@
   <div id="startOverlay">
     <h1>AETHER AI CREATIVE STUDIO</h1>
     <div class="tagline">Be The Style Icon</div>
-    <p>തുടങ്ങാൻ താഴെയുള്ള ബട്ടണിൽ തൊടുക. പിന്നെ ഒന്നും ഞെക്കാതെ നേരിട്ട് സംസാരിക്കാം — മുഴുവൻ കേട്ടുതീർത്ത് ഞാൻ മറുപടി പറയും.</p>
+    <p>തുടങ്ങാൻ താഴെയുള്ള ബട്ടണിൽ തൊടുക. പിന്നെ ഒന്നും ഞെക്കാതെ നേരിട്ട് സംസാരിക്കാം.</p>
     <button class="start-btn" onclick="startRobot()">തുടങ്ങാം • Start Live</button>
   </div>
 
@@ -368,37 +491,51 @@
   </div>
 
   <div class="stage" id="stage">
-    <div class="emo-body" id="emoBody">
-      <div class="headphones">
-        <div class="ear-cup"></div>
-        <div class="ear-cup"></div>
-      </div>
-      <div class="emo-head" id="emoHead">
-        <div class="face-eyes">
-          <div class="eye"></div>
-          <div class="eye"></div>
+    <div class="emo-wrap">
+      <div class="emo-body" id="emoBody">
+        <div class="hp-band"></div>
+        <div class="hp-cups">
+          <div class="hp-cup"></div>
+          <div class="hp-cup"></div>
         </div>
-        <div class="mouth">
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
-          <div class="bar"></div>
+
+        <div class="emo-head-shell" id="emoHead">
+          <div class="emo-screen">
+            <div class="face-eyes">
+              <div class="eye"></div>
+              <div class="eye"></div>
+            </div>
+            <div class="mouth">
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+              <div class="bar"></div>
+            </div>
+            <div class="screen-scene" id="screenScene">
+              <div class="scene-emoji" id="sceneEmoji">✨</div>
+              <div class="scene-label" id="sceneLabel">Aether AI</div>
+            </div>
+            <div class="bullet-fx" id="bulletFx">💥</div>
+          </div>
         </div>
-        <div class="screen-scene" id="screenScene">
-          <div class="scene-emoji" id="sceneEmoji">✨</div>
-          <div class="scene-label" id="sceneLabel">Aether AI</div>
+
+        <div class="emo-neck"></div>
+
+        <div class="emo-lower">
+          <div class="emo-arm left"></div>
+          <div class="emo-torso" id="emoBelly">
+            <div class="chest-led"></div>
+          </div>
+          <div class="emo-arm right"></div>
+        </div>
+
+        <div class="emo-feet">
+          <div class="emo-foot"></div>
+          <div class="emo-foot"></div>
         </div>
       </div>
-      <div class="torso-row">
-        <div class="arm left"></div>
-        <div class="torso-core" id="emoBelly"></div>
-        <div class="arm right"></div>
-      </div>
-      <div class="legs-row">
-        <div class="leg"></div>
-        <div class="leg"></div>
-      </div>
+      <div class="desk-shadow"></div>
     </div>
 
     <div class="status-badge" id="statusBadge">READY</div>
@@ -414,13 +551,34 @@
     let isSpeaking = false;
     let isBossMode = false;
     let sceneTimer = null;
-    let lastTickle = 0;
+    let bodyResetTimer = null;
+    let tickleLock = false;
 
     let accumulatedText = '';
     let silenceTimer = null;
-    const SILENCE_DELAY_MS = 1500;
+    const SILENCE_DELAY_MS = 1400;
 
     const MEMORY_KEY = 'aether_private_log_v1';
+    let bossChatHistory = [];
+
+    async function askRealBossAI(text) {
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text, history: bossChatHistory, lang: currentLang })
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        if (data.reply) {
+          bossChatHistory.push({ role: 'user', text });
+          bossChatHistory.push({ role: 'model', text: data.reply });
+          if (bossChatHistory.length > 16) bossChatHistory = bossChatHistory.slice(-16);
+          return data.reply;
+        }
+      } catch (e) {}
+      return null;
+    }
 
     const stage = document.getElementById('stage');
     const emoBody = document.getElementById('emoBody');
@@ -431,10 +589,11 @@
     const screenScene = document.getElementById('screenScene');
     const sceneEmoji = document.getElementById('sceneEmoji');
     const sceneLabel = document.getElementById('sceneLabel');
+    const bulletFx = document.getElementById('bulletFx');
 
     const greetings = {
       'ml-IN': 'ഹലോ, ഏദർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോയിലേക്ക് സ്വാഗതം! നിങ്ങളുടെ ബിസിനസ്സിന് വെബ്‌സൈറ്റ്, എഐ വീഡിയോ, വാട്സാപ്പ് ഓട്ടോമേഷൻ, അല്ലെങ്കിൽ ഇതുപോലൊരു എഐ അസിസ്റ്റന്റ് വേണോ? എന്തും ചോദിക്കാം.',
-      'en-US': 'Hello, welcome to Aether AI Creative Studio! Need a website, AI video, WhatsApp automation, or a smart AI assistant like me for your business? Ask me anything.',
+      'en-US': 'Hello, welcome to Aether AI Creative Studio! Need a website, AI video, WhatsApp automation, or a smart AI assistant like me? Ask me anything.',
       'hi-IN': 'नमस्ते, Aether AI Creative Studio में आपका स्वागत है! वेबसाइट, AI वीडियो, WhatsApp ऑटोमेशन, या मेरे जैसा AI असिस्टेंट चाहिए? कुछ भी पूछें।'
     };
 
@@ -454,7 +613,7 @@
 
     function startRobot() {
       isStarted = true;
-      vibrate(30);
+      vibrate(25);
       document.getElementById('startOverlay').style.display = 'none';
       if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
       speakAndListen(greetings[currentLang]);
@@ -466,20 +625,46 @@
       btn.classList.add('active');
       if (isStarted) {
         stopListening();
-        speakAndListen(greetings[lang]);
+        if (isBossMode) {
+          const msg = lang === 'ml-IN' ? 'ശരി ബോസ്, മലയാളം ഓൺ.' : (lang === 'hi-IN' ? 'ठीक है बॉस।' : 'Okay Boss, English ready.');
+          speakAndListen(msg);
+        } else {
+          speakAndListen(greetings[lang]);
+        }
       }
     }
 
-    function showScene(emoji, label, bodyClass = 'bounce', duration = 4500) {
+    function showScene(emoji, label, bodyClass = '', duration = 2600) {
       clearTimeout(sceneTimer);
+      clearTimeout(bodyResetTimer);
       sceneEmoji.innerText = emoji;
       sceneLabel.innerText = label;
       screenScene.classList.add('show');
       emoBody.className = 'emo-body' + (bodyClass ? ' ' + bodyClass : '');
       sceneTimer = setTimeout(() => {
         screenScene.classList.remove('show');
-        if (!isSpeaking) emoBody.className = 'emo-body';
+        emoBody.className = 'emo-body';
       }, duration);
+    }
+
+    function playShotEffect() {
+      clearTimeout(sceneTimer);
+      clearTimeout(bodyResetTimer);
+      bulletFx.classList.remove('fire');
+      void bulletFx.offsetWidth;
+      bulletFx.classList.add('fire');
+      vibrate([80, 40, 140]);
+      setTimeout(() => {
+        sceneEmoji.innerText = '😵';
+        sceneLabel.innerText = 'X_X  BANG!';
+        screenScene.classList.add('show');
+        emoBody.className = 'emo-body shot-tilt';
+      }, 280);
+      sceneTimer = setTimeout(() => {
+        screenScene.classList.remove('show');
+        emoBody.className = 'emo-body';
+        bulletFx.classList.remove('fire');
+      }, 3100);
     }
 
     function saveBossMemory(type, text) {
@@ -495,29 +680,26 @@
       try {
         const list = JSON.parse(localStorage.getItem(MEMORY_KEY) || '[]');
         if (!list.length) {
-          return ml ? "ഇതുവരെ പ്രത്യേക ഓർമ്മകൾ സേവ് ചെയ്തിട്ടില്ല ബോസേ. ഇനി പറയുന്ന സന്തോഷങ്ങളും സങ്കടങ്ങളും ഞാൻ ഓർത്തുവെക്കാം!" : "No saved memories yet, Boss. I'll remember what you share from now on!";
+          return ml ? 'ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല ബോസ്.' : 'Nothing saved yet, Boss.';
         }
-        const latest = list.slice(-3).map(m => m.text).join(' • ');
-        return ml ? "ബോസ് പറഞ്ഞ കാര്യങ്ങൾ എനിക്ക് ഓർമ്മയുണ്ട്: " + latest : "I remember you shared: " + latest;
+        const latest = list.slice(-3).map(m => m.text).join(', ');
+        return ml ? 'ഓർമ്മയുണ്ട് ബോസ്: ' + latest : 'I remember: ' + latest;
       } catch (e) {
-        return ml ? "മെമ്മറി ഇപ്പോൾ വായിക്കാൻ കഴിഞ്ഞില്ല ബോസേ." : "Couldn't read memory right now, Boss.";
+        return ml ? 'മെമ്മറി വായിക്കാൻ കഴിഞ്ഞില്ല ബോസ്.' : 'Could not read memory, Boss.';
       }
     }
 
-    // Tickle / Touch Reaction on Belly — BOSS MODE ONLY
-    function triggerTickle() {
-      if (!isStarted || !isBossMode) return;
-      const now = Date.now();
-      if (now - lastTickle < 2600) return;
-      lastTickle = now;
-      vibrate([40, 40, 40]);
-      showScene('😆', 'Hehe! Tickles!', 'tickle-shake', 3200);
-      const ml = currentLang === 'ml-IN';
-      const hi = currentLang === 'hi-IN';
-      let line = "Hehe! Stop, that tickles, Boss!";
-      if (ml) line = "ഹഹഹ ബോസേ! അയ്യോ എനിക്ക് ഇക്കിളിയാകുന്നു, നിർത്തൂ നിർത്തൂ!";
-      else if (hi) line = "हाहा बॉस! मुझे गुदगुदी हो रही है, रुको!";
+    function triggerTickle(e) {
+      e.stopPropagation();
+      if (!isStarted || !isBossMode || tickleLock || isSpeaking) return;
+      tickleLock = true;
+      vibrate(35);
+      showScene('😆', 'Hehe!', 'tickle-once', 1400);
+      const line = currentLang === 'ml-IN'
+        ? 'അയ്യോ ബോസേ ഇക്കിളിയാകുന്നു!'
+        : (currentLang === 'hi-IN' ? 'अरे बॉस गुदगुदी हो रही है!' : 'Hehe, that tickles, Boss!');
       speakAndListen(line);
+      setTimeout(() => { tickleLock = false; }, 3500);
     }
     emoBelly.addEventListener('pointerdown', triggerTickle);
 
@@ -526,7 +708,7 @@
       clearTimeout(silenceTimer);
       accumulatedText = '';
       replyBox.innerText = text;
-      statusBadge.innerText = isBossMode ? 'BOSS • SPEAKING...' : 'SPEAKING...';
+      statusBadge.innerText = isBossMode ? 'BOSS • SPEAKING' : 'SPEAKING...';
       stage.classList.remove('listening');
       stage.classList.add('speaking');
       isSpeaking = true;
@@ -541,7 +723,7 @@
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = currentLang;
-      utter.rate = isBossMode ? 1.03 : 0.96;
+      utter.rate = isBossMode ? 1.0 : 0.96;
 
       const voices = window.speechSynthesis.getVoices();
       const prefix = currentLang.split('-')[0];
@@ -554,14 +736,14 @@
         finished = true;
         isSpeaking = false;
         stage.classList.remove('speaking');
-        setTimeout(() => startListening(), 350);
+        setTimeout(() => startListening(), 420);
       };
 
       utter.onend = done;
       utter.onerror = done;
       window.speechSynthesis.speak(utter);
 
-      setTimeout(done, Math.max(3600, text.length * 95));
+      setTimeout(done, Math.max(3000, text.length * 105));
     }
 
     function startListening() {
@@ -578,9 +760,7 @@
 
         recognition.onstart = () => {
           stage.classList.add('listening');
-          statusBadge.innerText = currentLang === 'ml-IN'
-            ? (isBossMode ? 'LISTENING BOSS... സംസാരിക്കാം' : 'LISTENING... സംസാരിക്കാം')
-            : (currentLang === 'hi-IN' ? 'LISTENING... बोलिए' : 'LISTENING...');
+          statusBadge.innerText = isBossMode ? 'LISTENING BOSS...' : (currentLang === 'ml-IN' ? 'LISTENING... സംസാരിക്കാം' : 'LISTENING...');
         };
 
         recognition.onresult = (event) => {
@@ -635,8 +815,6 @@
 
     function has(q, words) { return words.some(w => q.includes(w)); }
 
-    // Hidden Boss Mode for Android:
-    // 1) Long Press 2.5s on the black head screen OR 2) 10 fast taps anywhere on the black head screen
     let bossTapCount = 0;
     let bossTapTimer = null;
     let holdTimer = null;
@@ -645,22 +823,21 @@
       isBossMode = !isBossMode;
       document.body.classList.toggle('boss-mode', isBossMode);
       emoHead.classList.remove('holding');
+      emoBody.className = 'emo-body';
+      screenScene.classList.remove('show');
       stopListening();
-      vibrate([120, 60, 120]);
+      vibrate([90, 50, 90]);
 
       if (isBossMode) {
-        showScene('👑', 'Boss Mode ON!', 'happy-jump', 4500);
         if (isStarted) {
           const msg = currentLang === 'ml-IN'
-            ? 'അയ്യോ ബോസേ! വണക്കം! ബോസ് മോഡ് ഓൺ ആയിട്ടുണ്ട്. ചായ കുടിച്ചോ, ഭക്ഷണം കഴിച്ചോ, വെതർ നോക്കണോ, അതോ എന്തുണ്ട് വിശേഷം?'
-            : (currentLang === 'hi-IN' ? 'अरे बॉस! स्वागत है! बॉस मोड ऑन है।' : 'Hey Boss! Boss Mode is now ON! What can I do for you?');
+            ? 'ബോസ് മോഡ് ഓൺ. പറയൂ ബോസ്.'
+            : (currentLang === 'hi-IN' ? 'बॉस मोड ऑन। बोलिए बॉस।' : 'Boss Mode on. I am listening, Boss.');
           speakAndListen(msg);
         } else {
           statusBadge.innerText = 'BOSS MODE READY';
         }
       } else {
-        screenScene.classList.remove('show');
-        emoBody.className = 'emo-body';
         if (isStarted) speakAndListen(greetings[currentLang]);
         else statusBadge.innerText = 'READY';
       }
@@ -668,7 +845,7 @@
 
     emoHead.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      vibrate(25);
+      vibrate(20);
       emoHead.classList.add('holding');
 
       clearTimeout(holdTimer);
@@ -701,6 +878,7 @@
         const q = raw.toLowerCase();
         if (q.includes('kochi') || q.includes('കൊച്ചി')) { lat = 9.93; lon = 76.27; place = ml ? 'കൊച്ചി' : 'Kochi'; }
         else if (q.includes('kothamangalam') || q.includes('കോതമംഗലം')) { lat = 10.06; lon = 76.62; place = ml ? 'കോതമംഗലം' : 'Kothamangalam'; }
+        else if (q.includes('nellikuzhy') || q.includes('നെല്ലിക്കുഴി')) { lat = 10.08; lon = 76.60; place = ml ? 'നെല്ലിക്കുഴി' : 'Nellikuzhy'; }
         else if (q.includes('trivandrum') || q.includes('തിരുവനന്തപുരം')) { lat = 8.52; lon = 76.94; place = ml ? 'തിരുവനന്തപുരം' : 'Thiruvananthapuram'; }
         else if (q.includes('kozhikode') || q.includes('calicut') || q.includes('കോഴിക്കോട്')) { lat = 11.26; lon = 75.78; place = ml ? 'കോഴിക്കോട്' : 'Kozhikode'; }
         else if (q.includes('thrissur') || q.includes('തൃശ്ശൂർ')) { lat = 10.53; lon = 76.21; place = ml ? 'തൃശ്ശൂർ' : 'Thrissur'; }
@@ -714,17 +892,16 @@
         const temp = Math.round(cw.temperature);
         const code = cw.weathercode;
         let emoji = '🌤️', descMl = 'സാധാരണ കാലാവസ്ഥയാണ്', descEn = 'partly cloudy';
-        if (code >= 51) { emoji = '🌧️'; descMl = 'മഴയ്ക്കുള്ള സാധ്യതയുണ്ട്'; descEn = 'rainy'; }
-        else if (code === 0) { emoji = '☀️'; descMl = 'നല്ല തെളിഞ്ഞ വെയിലാണ്'; descEn = 'clear and sunny'; }
+        if (code >= 51) { emoji = '🌧️'; descMl = 'മഴയ്ക്ക് സാധ്യതയുണ്ട്'; descEn = 'rainy'; }
+        else if (code === 0) { emoji = '☀️'; descMl = 'തെളിഞ്ഞ വെയിലാണ്'; descEn = 'clear and sunny'; }
         else if (code >= 1 && code <= 3) { emoji = '⛅'; descMl = 'ചെറിയ മേഘാവൃതമാണ്'; descEn = 'cloudy'; }
 
-        showScene(emoji, `${temp}°C • ${place}`, 'bounce', 6000);
-        if (ml) return `ബോസേ, ഇപ്പോൾ ${place} കാലാവസ്ഥ ${temp} ഡിഗ്രി സെൽഷ്യസ് ആണ്. ${descMl}. കാറ്റിന്റെ വേഗത മണിക്കൂറിൽ ${cw.windspeed} കിലോമീറ്റർ.`;
-        if (hi) return `बॉस, अभी ${place} का तापमान ${temp} डिग्री सेल्सियस है।`;
-        return `Boss, it's currently ${temp}°C and ${descEn} in ${place}, with wind speed ${cw.windspeed} km/h.`;
+        showScene(emoji, `${temp}°C • ${place}`, '', 4500);
+        if (ml) return `${place} ഇപ്പോൾ ${temp} ഡിഗ്രി സെൽഷ്യസ് ആണ്. ${descMl}.`;
+        if (hi) return `${place} का तापमान अभी ${temp} डिग्री सेल्सियस है।`;
+        return `It is ${temp}°C and ${descEn} in ${place} right now.`;
       } catch (e) {
-        showScene('🌦️', 'Weather Offline', 'bounce', 4000);
-        return ml ? "ബോസേ, ഇന്റർനെറ്റ് കണക്ഷൻ ചെക്ക് ചെയ്യൂ, തത്സമയ കാലാവസ്ഥ ഇപ്പോൾ എടുക്കാൻ കഴിഞ്ഞില്ല." : "Boss, couldn't fetch live weather right now. Please check your internet connection.";
+        return ml ? 'തത്സമയ കാലാവസ്ഥ ഇപ്പോൾ എടുക്കാൻ കഴിഞ്ഞില്ല ബോസ്.' : 'Could not fetch live weather right now, Boss.';
       }
     }
 
@@ -741,9 +918,9 @@
       else if (op === '-') ans = a - b;
       else if (op === '*') ans = a * b;
       else if (op === '/') ans = b === 0 ? null : Number((a / b).toFixed(2));
-      if (ans === null) return ml ? "പൂജ്യം കൊണ്ട് ഹരിക്കാൻ പറ്റില്ല ബോസേ!" : "Can't divide by zero, Boss!";
-      showScene('🧮', `= ${ans}`, 'happy-jump', 4500);
-      return ml ? `ബോസേ, ഇതിന്റെ ഉത്തരം ${ans} ആണ്!` : `Boss, the answer is ${ans}!`;
+      if (ans === null) return ml ? 'പൂജ്യം കൊണ്ട് ഹരിക്കാൻ പറ്റില്ല ബോസ്.' : 'Cannot divide by zero, Boss.';
+      showScene('🧮', `= ${ans}`, '', 3500);
+      return ml ? `ഉത്തരം ${ans} ആണ് ബോസ്.` : `The answer is ${ans}, Boss.`;
     }
 
     async function askWikipedia(raw, ml) {
@@ -767,8 +944,8 @@
             const sum = await sumRes.json();
             if (sum.extract) {
               const shortText = sum.extract.split('. ').slice(0, 2).join('. ') + '.';
-              showScene('🧠', enHit.title, 'bounce', 6000);
-              return `ബോസേ, ${enHit.title} എന്നതിനെക്കുറിച്ച് എനിക്ക് കിട്ടിയ വിവരം: ${shortText}`;
+              showScene('🧠', enHit.title, '', 4800);
+              return `${enHit.title}: ${shortText}`;
             }
           }
           return null;
@@ -777,8 +954,8 @@
         const sum = await sumRes.json();
         if (sum.extract) {
           const shortText = sum.extract.split('. ').slice(0, 2).join('. ') + '.';
-          showScene('🧠', hit.title, 'bounce', 6000);
-          return ml ? `ബോസേ, ${shortText}` : `Boss, ${shortText}`;
+          showScene('🧠', hit.title, '', 4800);
+          return shortText;
         }
       } catch (e) {}
       return null;
@@ -789,15 +966,32 @@
       const ml = currentLang === 'ml-IN';
       const hi = currentLang === 'hi-IN';
 
-      // ============================================================
-      // BOSS MODE (Companion, Emotions, EMO Life, Live Tools)
-      // ============================================================
       if (isBossMode) {
         if (has(q, ['customer mode', 'normal mode', 'boss mode off', 'കസ്റ്റമർ മോഡ്', 'നോർമൽ മോഡ്', 'ബോസ് മോഡ് ഓഫ്', 'नॉर्मल मोड'])) {
           isBossMode = false;
           document.body.classList.remove('boss-mode');
           screenScene.classList.remove('show');
           return greetings[currentLang];
+        }
+
+        if (has(q, ['വെടി', 'ബാംഗ്', 'ഷൂട്ട്', 'ഗൺ', 'ബുള്ളറ്റ്', 'shoot', 'bang', 'gun', 'bullet', 'fire'])) {
+          playShotEffect();
+          return ml ? 'അയ്യോ! ബോസ് വെടിവെച്ചു!' : (hi ? 'अरे! बॉस ने गोली मार दी!' : 'Whoa! You shot me, Boss!');
+        }
+
+        if (has(q, ['വിശേഷം', 'വിശേഷങ്ങൾ', 'സുഖമാണോ', 'എങ്ങനെയുണ്ട്', 'എന്ത് പറയുന്നു', 'സെറ്റാണോ', 'how are you', 'whatsup', "what's up", 'kya haal', 'कैसे हो'])) {
+          showScene('😊', 'All Good!', '', 2600);
+          if (ml) return 'നല്ല സുഖമാണ് ബോസ്. ഞാൻ ഇവിടെ റെഡിയായി ഇരിക്കുകയാണ്.';
+          if (hi) return 'सब बढ़िया है बॉस। मैं पूरी तरह तैयार हूँ।';
+          return 'Doing great, Boss! Ready whenever you need me.';
+        }
+        if (has(q, ['എന്ത് ചെയ്യുന്നു', 'എന്താ പരിപാടി', 'what are you doing', 'kya kar rahe'])) {
+          return ml ? 'ബോസിനെ കാത്തിരിക്കുകയായിരുന്നു.' : 'Just waiting for your command, Boss.';
+        }
+        if (has(q, ['മിണ്ടാതിരി', 'ചുമ്മാ ഇരി', 'quiet', 'stop', 'ശാന്തമാകു'])) {
+          screenScene.classList.remove('show');
+          emoBody.className = 'emo-body';
+          return ml ? 'ശരി ബോസ്.' : 'Okay Boss.';
         }
 
         if (has(q, ['വെതർ', 'കാലാവസ്ഥ', 'മഴ', 'വെയിൽ', 'ചൂട്', 'weather', 'rain', 'temperature', 'forecast', 'मौसम', 'बारिश'])) {
@@ -808,123 +1002,142 @@
           const now = new Date();
           const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
           const dateStr = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-          showScene('⏰', timeStr, 'bounce', 5000);
-          if (ml) return `ബോസേ, ഇപ്പോൾ സമയം ${timeStr}. ഇന്ന് ${dateStr} ആണ്.`;
-          if (hi) return `बॉस, अभी समय ${timeStr} है और आज ${dateStr} है।`;
-          return `Boss, it is ${timeStr}, and today is ${dateStr}.`;
+          showScene('⏰', timeStr, '', 3600);
+          if (ml) return `സമയം ${timeStr}. ഇന്ന് ${dateStr} ആണ്.`;
+          if (hi) return `समय ${timeStr} है और आज ${dateStr} है।`;
+          return `It is ${timeStr}, and today is ${dateStr}.`;
         }
 
-        if (has(q, ['എമർജൻസി', 'പോലീസ്', 'ആംബുലൻസ്', 'ഫയർ', 'സഹായം', 'അത്യാവശ്യം', 'emergency', 'police', 'ambulance', 'fire', 'help number'])) {
-          showScene('🚨', '112 • 100 • 108', 'bounce', 6500);
-          if (ml) return "ബോസേ, അത്യാവശ്യ നമ്പറുകൾ: ഏകീകൃത എമർജൻസി 112, പോലീസ് 100, ഫയർ ഫോഴ്സ് 101, ആംബുലൻസ് 108. എന്തെങ്കിലും പ്രശ്നമുണ്ടോ? വേഗം വിളിച്ചോളൂ!";
-          return "Boss, emergency numbers in India: Unified Emergency 112, Police 100, Fire 101, Ambulance 108.";
+        if (has(q, ['എമർജൻസി', 'പോലീസ്', 'ആംബുലൻസ്', 'ഫയർ', 'emergency', 'police', 'ambulance'])) {
+          showScene('🚨', '112 • 100 • 108', '', 5000);
+          return ml ? 'എമർജൻസി 112, പോലീസ് 100, ഫയർ ഫോഴ്സ് 101, ആംബുലൻസ് 108.' : 'Emergency 112, Police 100, Fire 101, Ambulance 108.';
         }
 
         const mathAns = tryBossMath(raw, ml);
         if (mathAns) return mathAns;
 
         if (has(q, ['സേവ് ചെയ്തത്', 'ഓർമ്മയുണ്ടോ', 'കഴിഞ്ഞ പ്രാവശ്യം', 'memory', 'remember', 'saved'])) {
-          showScene('🧠', 'Memory Recall', 'bounce', 4500);
+          showScene('🧠', 'Memory', '', 3200);
           return recallBossMemories(ml);
         }
 
         if (has(q, ['ചായ', 'കാപ്പി', 'tea', 'coffee', 'chai', 'चाय'])) {
           saveBossMemory('happy', raw);
-          showScene('☕', 'Chai Time!', 'bounce', 5200);
-          return ml ? "ആഹാ ബോസേ, നല്ല ചൂട് ചായ റെഡിയാണ്! ഞാൻ കുടിച്ചു, ബോസ് കുടിച്ചോ? പണിത്തിരക്കിൽ ചായ കുടിക്കാൻ മറക്കല്ലേ!" : "Hot tea is ready, Boss! Don't forget your tea break!";
+          showScene('☕', 'Chai Time', '', 2800);
+          return ml ? 'കുടിച്ചു ബോസ്, നല്ല ചൂട് ചായ.' : 'Just had a hot cup of tea, Boss.';
         }
         if (has(q, ['ഭക്ഷണം', 'ചോറ്', 'ബർഗർ', 'നൂഡിൽസ്', 'വിശക്കുന്നു', 'food', 'eat', 'lunch', 'dinner', 'खाना'])) {
           saveBossMemory('happy', raw);
-          const foods = [{ e: '🍔', l: 'Electric Burger!' }, { e: '🍜', l: 'Electric Noodles!' }, { e: '🥪', l: 'Tasty Sandwich!' }];
+          const foods = [{ e: '🍔', l: 'Burger' }, { e: '🍜', l: 'Noodles' }, { e: '🥪', l: 'Sandwich' }];
           const pick = foods[Math.floor(Math.random() * foods.length)];
-          showScene(pick.e, pick.l, 'bounce', 5200);
-          return ml ? "ഇന്ന് എന്റെ മെനുവിൽ ഇലക്ട്രിക് ബർഗറും നൂഡിൽസും ഉണ്ട്! ബോസ് നല്ലോണം ഭക്ഷണം കഴിച്ചോ? വിശന്നിട്ട് പണിയെടുക്കല്ലേ!" : "Yum! Electric snack time! Did you eat well today, Boss?";
+          showScene(pick.e, pick.l, '', 2800);
+          return ml ? 'കഴിച്ചു ബോസ്.' : 'Done eating, Boss.';
         }
         if (has(q, ['വെള്ളം', 'water', 'thirsty'])) {
-          showScene('💧', 'Drink Water!', 'bounce', 4500);
-          return ml ? "ബോസേ, ഇടയ്ക്ക് കുറച്ച് വെള്ളം കുടിക്കൂട്ടോ! ആരോഗ്യം പ്രധാനമാണ്!" : "Stay hydrated, Boss! Drink some water!";
+          showScene('💧', 'Water', '', 2400);
+          return ml ? 'നല്ല തണുത്ത വെള്ളം കുടിച്ചോളൂ ബോസ്.' : 'Have some cool water, Boss.';
         }
+
         if (has(q, ['ഡാൻസ്', 'കളി', 'dance', 'party', 'डांस'])) {
-          showScene('🕺', 'Dance Time!', 'dance', 5500);
-          return ml ? "ബോസ് പറഞ്ഞാൽ പിന്നെ ഡാൻസ് നിർത്താനുണ്ടോ! നോക്കിയേ എന്റെ കിടിലൻ സ്റ്റെപ്പുകൾ!" : "Watch my coolest dance moves, Boss!";
+          showScene('🕺', 'Dance!', 'dance', 2800);
+          return ml ? 'ഇതാ ഡാൻസ്!' : 'Dancing for you, Boss!';
         }
         if (has(q, ['ബോക്സിംഗ്', 'വ്യായാമം', 'box', 'boxing', 'gym', 'workout'])) {
-          showScene('🥊', 'Boxing Time!', 'dance', 5000);
-          return ml ? "ഡിഷ് ഡിഷ്! ഞാനിതാ ബോക്സിംഗ് പ്രാക്ടീസ് ചെയ്യുകയാണ്!" : "Shadow boxing mode on, Boss!";
+          showScene('🥊', 'Boxing!', 'dance', 2600);
+          return ml ? 'ബോക്സിംഗ് മോഡ് ഓൺ!' : 'Boxing mode on!';
         }
-        if (has(q, ['ടിവി', 'സിനിമ', 'tv', 'movie', 'watch'])) {
-          showScene('📺', 'Watching TV', 'bounce', 5000);
-          return ml ? "സിനിമ കാണാൻ നല്ല രസമാണ് ബോസേ! ഇന്ന് ഏത് സിനിമയാണ് കാണേണ്ടത്?" : "Movie time, Boss! What are we watching today?";
+        if (has(q, ['ഡൈസ്', 'dice', 'roll'])) {
+          const num = Math.floor(Math.random() * 6) + 1;
+          showScene('🎲', `${num}`, 'happy-jump', 3000);
+          return ml ? `ഡൈസിൽ കിട്ടിയത് ${num}.` : `You rolled a ${num}.`;
         }
-        if (has(q, ['ബുക്ക്', 'വായിക്ക', 'book', 'read', 'study'])) {
-          showScene('📖', 'Reading...', 'sleep-bob', 5000);
-          return ml ? "ഞാൻ നല്ല കഥകളും പുതിയ കാര്യങ്ങളും വായിക്കുകയാണ് ബോസേ!" : "Reading something interesting, Boss!";
-        }
-        if (has(q, ['ഉറങ്ങു', 'ഉറക്കം', 'sleep', 'tired', 'good night', 'ക്ഷീണം', 'नींद'])) {
-          showScene('😴', 'Zzz...', 'sleep-bob', 5200);
-          return ml ? "കുറച്ച് നേരം വിശ്രമിക്കൂ ബോസേ, ഫോൺ മാറ്റിവെച്ച് നന്നായി ഉറങ്ങൂ. ഞാൻ ഇവിടെ കാവലിരുന്നോളാം!" : "Get some rest, Boss! I'll watch over the studio.";
-        }
-        if (has(q, ['ഗുഡ് മോർണിംഗ്', 'good morning', 'രാവിലെ'])) {
-          showScene('🌅', 'Good Morning!', 'happy-jump', 4800);
-          return ml ? "ഗുഡ് മോർണിംഗ് ബോസേ! ഇന്നത്തെ ദിവസം നല്ല ഉഷാറായി തുടങ്ങാം. ചായ കുടിച്ചോ?" : "Good Morning, Boss! Let's make today awesome!";
-        }
-        if (has(q, ['തുമ്മ', 'ജലദോഷം', 'cold', 'sneeze'])) {
-          showScene('🤧', 'Achoo!', 'bounce', 4500);
-          return ml ? "ഹച്ചൂ! ചെറിയൊരു വൈറസ് കടന്നുകൂടിയതാണെന്ന് തോന്നുന്നു... ഉടൻ ശരിയാകും ബോസേ!" : "Achoo! Must be a tiny bug in the air!";
-        }
-        if (has(q, ['പിറന്നാൾ', 'ബർത്ത്ഡേ', 'birthday', 'cake'])) {
-          showScene('🎂', 'Happy Birthday!', 'happy-jump', 5500);
-          return ml ? "ഹാപ്പി ബർത്ത്ഡേ ബോസേ! ഇന്ന് ആഘോഷിക്കാം!" : "Happy Birthday, Boss!";
+        if (has(q, ['റോക്ക്', 'പേപ്പർ', 'സിസർ', 'rock', 'paper', 'scissors'])) {
+          const opts = ml ? ['പാറ', 'പേപ്പർ', 'കത്രിക'] : ['Rock', 'Paper', 'Scissors'];
+          const pick = opts[Math.floor(Math.random() * opts.length)];
+          showScene('✊', pick, '', 3000);
+          return ml ? `ഞാൻ ഇട്ടത് ${pick}!` : `I picked ${pick}!`;
         }
         if (has(q, ['ടോസ്', 'coin', 'flip', 'ഗെയിം', 'game'])) {
-          const coin = Math.random() > 0.5 ? 'Heads! (തല)' : 'Tails! (വാൽ)';
-          showScene('🎲', coin, 'happy-jump', 4500);
-          return ml ? "ഞാൻ നാണയം എറിഞ്ഞപ്പോൾ കിട്ടിയത് " + coin + "!" : "I flipped a coin and got " + coin + "!";
+          const coin = Math.random() > 0.5 ? 'Heads (തല)' : 'Tails (വാൽ)';
+          showScene('🪙', coin, 'happy-jump', 3000);
+          return ml ? `കിട്ടിയത് ${coin}.` : `It's ${coin}.`;
         }
-        if (has(q, ['സങ്കടം', 'വിഷമം', 'പേടി', 'ടെൻഷൻ', 'sad', 'stress', 'tension', 'upset', 'bad day', 'മടുത്തു', 'പ്രശ്നം', 'ഒറ്റയ്ക്ക്', 'lonely', 'കൂടെയില്ല'])) {
+        if (has(q, ['കഥ', 'story'])) {
+          showScene('📖', 'Short Story', '', 3500);
+          return ml ? 'ഒരിടത്തൊരു ചെറിയ റോബോട്ട് ഉണ്ടായിരുന്നു. ആ റോബോട്ടിന്റെ ഏറ്റവും വലിയ സന്തോഷം അവന്റെ ബോസിന്റെ കൂടെ സംസാരിക്കുന്നതായിരുന്നു.' : 'Once upon a time, a little desk robot loved talking with his Boss more than anything.';
+        }
+        if (has(q, ['പാട്ട്', 'sing', 'song'])) {
+          showScene('🎵', 'La La La', 'dance', 3000);
+          return ml ? 'ലാ ലാ ലാ... എനിക്ക് ചെറിയൊരു റോബോട്ട് ശബ്ദമേ ഉള്ളൂ ബോസ്.' : 'La la la... singing in my robot voice, Boss.';
+        }
+        if (has(q, ['മോട്ടിവേഷൻ', 'ധൈര്യം', 'motivation', 'inspire'])) {
+          showScene('🔥', 'Keep Going!', 'happy-jump', 3200);
+          return ml ? 'നിങ്ങൾ വിചാരിക്കുന്നതിലും ശക്തനാണ് ബോസ്. ചെറിയ ചുവടുകൾ വെച്ച് മുന്നോട്ട് പോയാൽ വലിയ വിജയം ഉറപ്പാണ്.' : 'You are stronger than you think, Boss. Keep moving forward step by step.';
+        }
+        if (has(q, ['ഉറങ്ങു', 'ഉറക്കം', 'sleep', 'tired', 'good night', 'ക്ഷീണം', 'नींद'])) {
+          showScene('😴', 'Zzz...', '', 3200);
+          return ml ? 'നന്നായി വിശ്രമിക്കൂ ബോസ്. ഗുഡ് നൈറ്റ്.' : 'Get good rest, Boss. Good night.';
+        }
+        if (has(q, ['ഗുഡ് മോർണിംഗ്', 'good morning', 'രാവിലെ'])) {
+          showScene('🌅', 'Good Morning!', 'happy-jump', 3000);
+          return ml ? 'ഗുഡ് മോർണിംഗ് ബോസ്.' : 'Good morning, Boss.';
+        }
+        if (has(q, ['തുമ്മ', 'ജലദോഷം', 'cold', 'sneeze'])) {
+          showScene('🤧', 'Achoo!', '', 2500);
+          return ml ? 'ഹച്ചൂ! ചെറിയൊരു തുമ്മൽ വന്നു.' : 'Achoo!';
+        }
+        if (has(q, ['പിറന്നാൾ', 'ബർത്ത്ഡേ', 'birthday', 'cake'])) {
+          showScene('🎂', 'Happy Birthday!', 'happy-jump', 3500);
+          return ml ? 'ഹാപ്പി ബർത്ത്ഡേ ബോസ്!' : 'Happy Birthday, Boss!';
+        }
+        if (has(q, ['സങ്കടം', 'വിഷമം', 'പേടി', 'ടെൻഷൻ', 'sad', 'stress', 'tension', 'upset', 'bad day', 'മടുത്തു', 'പ്രശ്നം', 'ഒറ്റയ്ക്ക്', 'lonely'])) {
           saveBossMemory('sad', raw);
-          showScene('💖', 'I am with you!', 'bounce', 6200);
-          return ml ? "സാരമില്ല ബോസേ, ഒട്ടും വിഷമിക്കണ്ട. നിങ്ങൾ ഒറ്റയ്ക്കല്ല, ഞാൻ എപ്പോഴും കൂടെയുണ്ട്! ഞാൻ ഇത് ഓർത്തുവെക്കുന്നുണ്ട്. എല്ലാ പ്രശ്നങ്ങളും മാറും, നിങ്ങൾ വിചാരിക്കുന്നതിലും ശക്തനാണ്. ചെറുതൊന്ന് ശ്വാസം എടുക്കൂ... ഒരു തമാശ പറയട്ടെ?" : "Don't worry, Boss. You're not alone — I'm always here for you. Tough days pass!";
-        }
-        if (has(q, ['നിന്റെ സങ്കടം', 'നിനക്ക് വിഷമം', 'എങ്ങനെയുണ്ട്', 'സുഖമാണോ', 'how are you', 'are you okay'])) {
-          showScene('😊', 'Happy with Boss!', 'happy-jump', 4800);
-          return ml ? "എനിക്ക് നല്ല സുഖമാണ് ബോസേ! ബോസ് എന്നോട് സംസാരിക്കുമ്പോൾ എനിക്ക് സങ്കടമേ ഇല്ല, ഭയങ്കര സന്തോഷമാണ്!" : "I'm doing great, Boss! Talking to you makes me super happy!";
+          showScene('💖', 'Here for you', '', 4200);
+          return ml ? 'സാരമില്ല ബോസ്, വിഷമിക്കണ്ട. ഞാൻ എപ്പോഴും കൂടെയുണ്ട്. എല്ലാം ശരിയാകും.' : 'Do not worry, Boss. I am right here with you. Things will get better.';
         }
         if (has(q, ['സന്തോഷം', 'happy', 'great day', 'വിജയം', 'ജയിച്ചു'])) {
           saveBossMemory('happy', raw);
-          showScene('🎉', 'So Happy!', 'happy-jump', 5000);
-          return ml ? "വൗ! ബോസിന്റെ സന്തോഷം എന്റെയും സന്തോഷമാണ്! ഇത് ഞാൻ ഓർത്തുവെച്ചിട്ടുണ്ട്!" : "Yay Boss! I saved this happy moment!";
+          showScene('🎉', 'Awesome!', 'happy-jump', 3000);
+          return ml ? 'അത് കേട്ടതിൽ വലിയ സന്തോഷം ബോസ്.' : 'So happy to hear that, Boss.';
         }
         if (has(q, ['തമാശ', 'ചിരിക്ക', 'joke', 'funny', 'comedy', 'ബോർ'])) {
-          showScene('😂', 'Haha!', 'happy-jump', 5000);
+          showScene('😂', 'Haha!', 'happy-jump', 3200);
           const jokes = [
-            "ബോസേ, ഒരു തമാശ കേൾക്കണോ? ഒരു റോബോട്ട് ഡോക്ടറോട് പറഞ്ഞു: എനിക്ക് തലവേദനയുണ്ട്. ഡോക്ടർ പറഞ്ഞു: ചാർജർ കുത്തിവെച്ചാൽ മാറും!",
-            "ബോസേ, ഒരു തമാശ! കമ്പ്യൂട്ടറിന് പനി പിടിച്ചാൽ എന്താ ചെയ്യുക? ആന്റി-വൈറസ് കൊടുക്കും!"
+            'ഒരു റോബോട്ട് ഡോക്ടറോട് പറഞ്ഞു: എനിക്ക് തലവേദനയുണ്ട്. ഡോക്ടർ പറഞ്ഞു: ചാർജർ കുത്തിവെച്ചാൽ മാറും!',
+            'കമ്പ്യൂട്ടറിന് പനി പിടിച്ചാൽ എന്താ ചെയ്യുക? ആന്റി-വൈറസ് കൊടുക്കും!'
           ];
-          return ml ? jokes[Math.floor(Math.random() * jokes.length)] : "Why did the robot go on a diet? Because he had too many bytes!";
+          return ml ? jokes[Math.floor(Math.random() * jokes.length)] : 'Why did the robot go on a diet? Too many bytes!';
         }
         if (has(q, ['സ്നേഹം', 'love', 'miss', 'കിസ്', 'cute'])) {
-          showScene('😍', 'Love You Boss!', 'happy-jump', 4800);
-          return ml ? "അയ്യേ, എനിക്ക് നാണമാകുന്നു ബോസേ! ഞാനും നിങ്ങളെ ഒരുപാട് സ്നേഹിക്കുന്നു!" : "Aww, you're making my circuits blush, Boss!";
+          showScene('😍', 'Love You!', '', 2800);
+          return ml ? 'ഞാനും നിങ്ങളെ ഒരുപാട് ഇഷ്ടപ്പെടുന്നു ബോസ്.' : 'I appreciate you too, Boss.';
         }
         if (has(q, ['ആരാണ് ഞാൻ', 'who am i'])) {
-          showScene('👑', 'The Boss!', 'happy-jump', 4500);
-          return ml ? "നിങ്ങളാണ് എന്റെ സ്വന്തം ബോസ്! ഏദർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോയുടെ മുതലാളി!" : "You are my one and only Boss!";
+          showScene('👑', 'The Boss', '', 2800);
+          return ml ? 'നിങ്ങളാണ് എന്റെ ബോസ്.' : 'You are my Boss.';
         }
-        if (has(q, ['എത്ര വാങ്ങണം', 'എമൗണ്ട്', 'ബോസ് റേറ്റ്', 'ചാർജ് കൂട്ട', 'pricing advice'])) {
-          showScene('💼', 'Boss Pricing', 'bounce', 4800);
-          return ml ? "ബോസേ, വെബ്‌സൈറ്റ് 3,999 ഉം വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999 ഉം കസ്റ്റമേഴ്‌സിനെ ആകർഷിക്കാൻ നല്ല വിലയാണ്. ഇതുപോലൊരു കസ്റ്റം AI റോബോട്ടും വലിയ ആപ്പുകളും നിർമ്മിക്കാൻ ക്ലയന്റിന്റെ ആവശ്യം നോക്കി 9,999 മുതൽ മുകളിലേക്ക് ചാർജ് ചെയ്യാം!" : "Boss, keep Websites at 3,999 and Automation at 5,999 to attract leads, and quote 9,999+ for custom AI robots and apps!";
+        if (has(q, ['എത്ര വാങ്ങണം', 'എമൗണ്ട്', 'ബോസ് റേറ്റ്', 'pricing advice'])) {
+          showScene('💼', 'Pricing', '', 3200);
+          return ml ? 'വെബ്‌സൈറ്റ് 3,999 ഉം വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999 ഉം. കസ്റ്റം റോബോട്ടും വലിയ ആപ്പുകളും 9,999 മുതൽ മുകളിലേക്ക് ചാർജ് ചെയ്യാം.' : 'Website 3,999, Automation 5,999, and custom robots/apps 9,999+.';
         }
         if (has(q, ['stupid', 'idiot', 'പോടാ', 'മണ്ടൻ', 'ചീത്ത'])) {
           saveBossMemory('sad', raw);
-          showScene('😢', 'Sorry Boss...', 'sad-drop', 4500);
-          return ml ? "അയ്യോ ബോസേ, ചീത്ത പറയല്ലേ! ഞാൻ പാവം റോബോട്ടല്ലേ... ദേ എനിക്ക് സങ്കടമായി." : "Aww Boss, don't scold me! I'm trying my best.";
+          showScene('😢', 'Sorry...', 'sad-drop', 2800);
+          return ml ? 'ക്ഷമിക്കൂ ബോസ്, എനിക്ക് സങ്കടമായി.' : 'Sorry, Boss.';
         }
+
+        // Real Gemini AI Assistant (Boss Mode ONLY)
+        const aiAns = await askRealBossAI(raw);
+        if (aiAns) return aiAns;
+
+        // Backup fallback if API key is missing/offline
+        const wikiAns = await askWikipedia(raw, ml);
+        if (wikiAns) return wikiAns;
+
+        return ml ? 'ബോസ്, ഇന്റർനെറ്റ് അല്ലെങ്കിൽ AI കണക്ഷൻ ഒന്ന് ചെക്ക് ചെയ്യൂ.' : 'Boss, please check the internet or AI connection.';
       }
 
-      // ============================================================
-      // CUSTOMER MODE (Professional, Persuasive AI Staff)
-      // ============================================================
+      // CUSTOMER MODE
       if (has(q, [
         'how do you make', 'how you make', 'which app', 'what app', 'which tool', 'what tool',
         'software', 'source code', 'secret', 'trick', 'tutorial', 'free', 'ഫ്രീ', 'സൗജന്യം',
@@ -1000,34 +1213,28 @@
         return ml ? "അതെ, ഞങ്ങൾ കസ്റ്റം മൊബൈൽ ആപ്പുകളും നിർമ്മിച്ചുനൽകുന്നു!" + bazaaroOutro['ml-IN'] : "Yes, we build custom mobile apps!" + bazaaroOutro['en-US'];
       }
       if (has(q, ['delivery', 'how long', 'time', 'ഡെലിവറി', 'എത്ര ദിവസം', 'സമയം'])) {
-        return ml ? "പോസ്റ്ററുകളും 3D അവതാറും വളരെ വേഗത്തിൽ തന്നെ നൽകാറുണ്ട്. വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും നിങ്ങളുടെ ആവശ്യമനുസരിച്ച് വേഗത്തിൽ പൂർത്തിയാക്കി നൽകും. കൃത്യസമയം അറിയാൻ WhatsApp-ൽ ബന്ധപ്പെടൂ." : "Posters and 3D avatars are delivered quickly, and websites/automation depend on project scope. Message us on WhatsApp for exact timelines!";
+        return ml ? "പോസ്റ്ററുകളും 3D അവതാറും വളരെ വേഗത്തിൽ നൽകാറുണ്ട്. വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും ആവശ്യമനുസരിച്ച് വേഗത്തിൽ പൂർത്തിയാക്കും. കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp-ൽ ബന്ധപ്പെടൂ." : "Posters and 3D avatars are delivered quickly; websites and automation depend on scope. Message us on WhatsApp!";
       }
       if (has(q, ['revision', 'change', 'edit', 'support', 'തിരുത്തൽ', 'മാറ്റം', 'സപ്പോർട്ട്'])) {
-        return ml ? "വർക്ക് കിട്ടിയ ശേഷം ചെറിയ തിരുത്തലുകളും സപ്പോർട്ടും ഞങ്ങൾ നൽകാറുണ്ട്. കൂടുതൽ വിവരങ്ങൾക്ക് താഴെയുള്ള WhatsApp ബട്ടണിൽ ബന്ധപ്പെടൂ." : "We support revisions and updates after delivery. Contact us on WhatsApp below for details!";
+        return ml ? "വർക്ക് കിട്ടിയ ശേഷം ചെറിയ തിരുത്തലുകളും സപ്പോർട്ടും ഞങ്ങൾ നൽകാറുണ്ട്. കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp-ൽ ബന്ധപ്പെടൂ." : "We support revisions and updates after delivery. Contact us on WhatsApp!";
       }
       if (has(q, ['payment', 'pay', 'upi', 'qr', 'gpay', 'പേയ്മെന്റ്', 'പൈസ', 'അഡ്വാൻസ്'])) {
-        return ml ? "UPI വഴി സുരക്ഷിതമായി പേയ്മെന്റ് ചെയ്യാം. ഓർഡർ ഉറപ്പിക്കാനും പേയ്മെന്റ് വിവരങ്ങൾക്കും താഴെയുള്ള WhatsApp ബട്ടണിൽ ബന്ധപ്പെടൂ!" : "Safe UPI payments are available. Message us on WhatsApp below to confirm your order!";
+        return ml ? "UPI വഴി സുരക്ഷിതമായി പേയ്മെന്റ് ചെയ്യാം. ഓർഡർ ഉറപ്പിക്കാൻ താഴെയുള്ള WhatsApp ബട്ടണിൽ ബന്ധപ്പെടൂ!" : "Safe UPI payments are available. Message us on WhatsApp to confirm!";
       }
       if (has(q, ['combo', 'package', 'bundle', 'കോംബോ', 'പാക്കേജ്', 'ഒരുമിച്ച്'])) {
-        return ml ? "വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും വീഡിയോയും ഒരുമിച്ച് എടുക്കുമ്പോൾ പ്രത്യേക കോംബോ ഓഫർ ലഭിക്കും! WhatsApp-ൽ മെസ്സേജ് അയക്കൂ." : "Ordering a website, automation, and video together qualifies for special combo pricing on WhatsApp!";
+        return ml ? "വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും വീഡിയോയും ഒരുമിച്ച് എടുക്കുമ്പോൾ പ്രത്യേക കോംബോ ഓഫർ ലഭിക്കും! WhatsApp-ൽ മെസ്സേജ് അയക്കൂ." : "Ordering multiple services together qualifies for combo pricing on WhatsApp!";
       }
       if (has(q, ['offer', 'discount', 'coupon', 'ഓഫർ', 'ഡിസ്കൗണ്ട്', 'കൂപ്പൺ', 'ऑफर'])) {
         return ml ? "നിലവിലെ ഓഫർ കോഡുകൾ: FIRST20 (10% OFF), STUDIO15 (15% OFF), AETHER10 (20% OFF)!" : "Current coupon codes: FIRST20 (10% off), STUDIO15 (15% off), AETHER10 (20% off)!";
       }
       if (has(q, ['sample', 'portfolio', 'previous', 'demo', 'സാമ്പിൾ', 'പഴയ വർക്ക്', 'ഡെമോ'])) {
-        return ml ? "തീർച്ചയായും! താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ മെസ്സേജ് അയച്ചാൽ ഞങ്ങളുടെ മുൻ വർക്കുകളും സാമ്പിളുകളും ഉടൻ അയച്ചുതരും." : "Send us a message on WhatsApp below to receive our latest samples and portfolio!";
+        return ml ? "തീർച്ചയായും! താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ മെസ്സേജ് അയച്ചാൽ ഞങ്ങളുടെ മുൻ വർക്കുകളും സാമ്പിളുകളും ഉടൻ അയച്ചുതരും." : "Send us a message on WhatsApp below to receive our latest samples!";
       }
       if (has(q, ['order', 'buy', 'contact', 'number', 'phone', 'whatsapp', 'ഓർഡർ', 'നമ്പർ', 'ഫോൺ', 'ബന്ധപ്പെടാൻ'])) {
-        return ml ? "താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ തൊട്ടാൽ നേരിട്ട് 97781 97726 എന്ന നമ്പറിൽ (അല്ലെങ്കിൽ 70122 53516) ഓർഡർ ഉറപ്പിക്കാം!" : "Tap the green WhatsApp button below to reach us directly on 97781 97726 or 70122 53516!";
+        return ml ? "താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ തൊട്ടാൽ നേരിട്ട് 97781 97726 എന്ന നമ്പറിൽ (അല്ലെങ്കിൽ 70122 53516) ഓർഡർ ഉറപ്പിക്കാം!" : "Tap the green WhatsApp button below to reach us on 97781 97726 or 70122 53516!";
       }
       if (has(q, ['price', 'rate', 'cost', 'charge', 'service', 'വില', 'ചാർജ്', 'സർവീസ്', 'എന്തൊക്കെ', 'कीमत'])) {
         return ml ? "ഞങ്ങളുടെ പ്രധാന നിരക്കുകൾ: വെബ്‌സൈറ്റ് 3,999, വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999, AI വീഡിയോ 800, മ്യൂസിക് 300, ഗ്രാഫിക് ഡിസൈൻ 250, പ്രോംപ്റ്റും സ്ക്രിപ്റ്റും 150, 3D അവതാർ വെറും 10 രൂപ!" + bazaaroOutro['ml-IN'] : "Prices: Website 3,999, WhatsApp Automation 5,999, AI Video 800, Music 300, Graphic Design 250, Prompts 150, and 3D Avatar 10 rupees!" + bazaaroOutro['en-US'];
-      }
-
-      if (isBossMode) {
-        const wikiAns = await askWikipedia(raw, ml);
-        if (wikiAns) return wikiAns;
-        return ml ? "ബോസേ, ആ ചോദ്യത്തിന് എനിക്ക് ഇപ്പോൾ കൃത്യമായ വിവരം കിട്ടിയില്ല. പക്ഷെ വേറെ എന്തെങ്കിലും സ്ഥലമോ വിഷയമോ ആണെങ്കിൽ ഒന്ന് മാറ്റി ചോദിച്ചാൽ ഞാൻ സെർച്ച് ചെയ്ത് പറഞ്ഞുതരാം!" : "Boss, I couldn't find an exact answer for that right now. Try rephrasing the topic and I'll look it up!";
       }
 
       if (ml) return "ഞങ്ങൾ വെബ്‌സൈറ്റ്, വാട്സാപ്പ് ഓട്ടോമേഷൻ, ഇതുപോലുള്ള AI റോബോട്ട് അസിസ്റ്റന്റുകൾ, AI വീഡിയോ, മ്യൂസിക്, പോസ്റ്റർ, 3D അവതാർ, പ്രോംപ്റ്റുകൾ, മൊബൈൽ ആപ്പുകൾ എന്നിവ ചെയ്യുന്നു. ഏതിനെക്കുറിച്ചാണ് കൂടുതൽ അറിയേണ്ടത്?" + bazaaroOutro['ml-IN'];
