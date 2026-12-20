@@ -19,6 +19,11 @@
       padding: 12px 16px;
       user-select: none;
       -webkit-user-select: none;
+      transition: background 0.4s ease;
+    }
+
+    body.light-on {
+      background: radial-gradient(circle at 50% 35%, #3b3f1a 0%, #171a0a 60%, #090a04 100%);
     }
 
     body::before {
@@ -228,9 +233,9 @@
       position: relative;
       width: 58px;
       height: 62px;
-      background: #00e5ff;
+      background: var(--eye-color, #00e5ff);
       border-radius: 22px;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.85), inset 0 -4px 10px rgba(0, 120, 180, 0.35);
+      box-shadow: 0 0 24px var(--eye-color, rgba(0, 229, 255, 0.85)), inset 0 -4px 10px rgba(0, 120, 180, 0.35);
       animation: emoBlink 4.8s infinite;
       transition: all 0.25s ease;
     }
@@ -245,21 +250,21 @@
       border-radius: 50%;
     }
     .listening .eye {
-      background: #00e676;
-      box-shadow: 0 0 28px rgba(0, 230, 118, 0.9);
+      background: var(--eye-color, #00e676);
+      box-shadow: 0 0 28px var(--eye-color, rgba(0, 230, 118, 0.9));
       height: 66px;
     }
     .speaking .eye {
-      background: #38bdf8;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.95);
+      background: var(--eye-color, #38bdf8);
+      box-shadow: 0 0 30px var(--eye-color, rgba(56, 189, 248, 0.95));
     }
     .boss-mode .eye {
-      background: #fbbf24;
-      box-shadow: 0 0 26px rgba(251, 191, 36, 0.9);
+      background: var(--eye-color, #fbbf24);
+      box-shadow: 0 0 26px var(--eye-color, rgba(251, 191, 36, 0.9));
     }
     .boss-mode.listening .eye {
-      background: #fde047;
-      box-shadow: 0 0 30px rgba(253, 224, 71, 0.92);
+      background: var(--eye-color, #fde047);
+      box-shadow: 0 0 30px var(--eye-color, rgba(253, 224, 71, 0.92));
     }
 
     .mouth {
@@ -274,13 +279,13 @@
     .bar {
       width: 5px;
       height: 5px;
-      background: #00e5ff;
+      background: var(--eye-color, #00e5ff);
       border-radius: 5px;
       opacity: 0.75;
     }
-    .listening .bar { background: #00e676; height: 6px; opacity: 0.9; }
+    .listening .bar { background: var(--eye-color, #00e676); height: 6px; opacity: 0.9; }
     .speaking .bar { opacity: 1; animation: wave 0.4s infinite ease-in-out alternate; }
-    .boss-mode .bar { background: #fbbf24; }
+    .boss-mode .bar { background: var(--eye-color, #fbbf24); }
     .speaking .bar:nth-child(2) { animation-delay: 0.08s; }
     .speaking .bar:nth-child(3) { animation-delay: 0.16s; }
     .speaking .bar:nth-child(4) { animation-delay: 0.24s; }
@@ -399,25 +404,44 @@
       margin-top: -4px;
     }
 
-    .emo-body.dance { animation: bodyDance 0.45s 6 ease-in-out alternate; }
-    .emo-body.dance .emo-arm.left { animation: armWaveL 0.45s 6 alternate; }
-    .emo-body.dance .emo-arm.right { animation: armWaveR 0.45s 6 alternate; }
+    .emo-body.dance { animation: bodyDance 0.4s 7 ease-in-out alternate; }
+    .emo-body.dance .emo-arm.left { animation: armWaveL 0.4s 7 alternate; }
+    .emo-body.dance .emo-arm.right { animation: armWaveR 0.4s 7 alternate; }
     .emo-body.happy-jump { animation: happyJump 0.45s 2 ease-in-out; }
     .emo-body.tickle-once { animation: tickleOnce 0.16s 5 ease-in-out; }
     .emo-body.shot-tilt { animation: shotTilt 2.6s ease-out forwards; }
     .emo-body.sad-drop { animation: sadDrop 0.8s ease-out forwards; }
+    .emo-body.angry-shake { animation: angryShake 0.14s 6 ease-in-out; }
+    .emo-body.dizzy-spin { animation: dizzySpin 0.5s 4 ease-in-out; }
+    .emo-body.laser-mode .eye { background: #ef4444; box-shadow: 0 0 36px #ef4444; }
+    .emo-body.flash-photo .emo-screen { animation: cameraFlash 0.55s ease; }
 
     @keyframes emoBlink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
     @keyframes wave { from { height: 5px; } to { height: 16px; } }
     @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    @keyframes bodyDance { from { transform: rotate(-4deg) translateY(0); } to { transform: rotate(4deg) translateY(-8px); } }
-    @keyframes armWaveL { from { transform: rotate(10deg); } to { transform: rotate(48deg); } }
-    @keyframes armWaveR { from { transform: rotate(-10deg); } to { transform: rotate(-48deg); } }
-    @keyframes happyJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+    @keyframes bodyDance { from { transform: rotate(-5deg) translateY(0); } to { transform: rotate(5deg) translateY(-10px); } }
+    @keyframes armWaveL { from { transform: rotate(10deg); } to { transform: rotate(56deg); } }
+    @keyframes armWaveR { from { transform: rotate(-10deg); } to { transform: rotate(-56deg); } }
+    @keyframes happyJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
     @keyframes tickleOnce {
       0%, 100% { transform: rotate(0deg); }
       25% { transform: rotate(-5deg) translateX(-4px); }
       75% { transform: rotate(5deg) translateX(4px); }
+    }
+    @keyframes angryShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    @keyframes dizzySpin {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(12deg); }
+      75% { transform: rotate(-12deg); }
+    }
+    @keyframes cameraFlash {
+      0% { filter: brightness(1); }
+      25% { filter: brightness(4); }
+      100% { filter: brightness(1); }
     }
     @keyframes bulletFly {
       0% { left: -40px; opacity: 1; }
@@ -555,12 +579,14 @@
     let tickleLock = false;
     let restartTimer = null;
     let isListeningActive = false;
+    let mimicNext = false;
 
     let accumulatedText = '';
     let silenceTimer = null;
     const SILENCE_DELAY_MS = 1400;
 
     const MEMORY_KEY = 'aether_private_log_v1';
+    const VISITOR_LOG_KEY = 'aether_visitor_log_v1';
     let bossChatHistory = [];
 
     async function askRealBossAI(text) {
@@ -594,15 +620,15 @@
     const bulletFx = document.getElementById('bulletFx');
 
     const greetings = {
-      'ml-IN': 'ഹലോ, ഏദർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോയിലേക്ക് സ്വാഗതം! നിങ്ങളുടെ ബിസിനസ്സിന് വെബ്‌സൈറ്റ്, എഐ വീഡിയോ, വാട്സാപ്പ് ഓട്ടോമേഷൻ, അല്ലെങ്കിൽ ഇതുപോലൊരു എഐ അസിസ്റ്റന്റ് വേണോ? എന്തും ചോദിക്കാം.',
-      'en-US': 'Hello, welcome to Aether AI Creative Studio! Need a website, AI video, WhatsApp automation, or a smart AI assistant like me? Ask me anything.',
-      'hi-IN': 'नमस्ते, Aether AI Creative Studio में आपका स्वागत है! वेबसाइट, AI वीडियो, WhatsApp ऑटोमेशन, या मेरे जैसा AI असिस्टेंट चाहिए? कुछ भी पूछें।'
+      'ml-IN': 'ഹലോ, ഏദർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോയിലേക്ക് സ്വാഗതം! നിങ്ങളുടെ ബിസിനസ്സിന് വെബ്‌സൈറ്റ്, CRM സിസ്റ്റം, വാട്സാപ്പ് AI ഓട്ടോമേഷൻ, AI വീഡിയോ, പാട്ടുകൾ, അല്ലെങ്കിൽ ഇതുപോലൊരു AI റോബോട്ട് അസിസ്റ്റന്റ് വേണോ? എന്തും ചോദിക്കാം.',
+      'en-US': 'Hello, welcome to Aether AI Creative Studio! Need a website, CRM system, WhatsApp AI automation, AI video, custom music, or a smart AI robot assistant like me? Ask me anything.',
+      'hi-IN': 'नमस्ते, Aether AI Creative Studio में आपका स्वागत है! वेबसाइट, CRM सिस्टम, WhatsApp AI ऑटोमेशन, AI वीडियो, म्यूजिक या मेरे जैसा AI असिस्टेंट चाहिए? कुछ भी पूछें।'
     };
 
     const bazaaroOutro = {
-      'ml-IN': ' പിന്നെ, ഞങ്ങളുടെ BAZAARO എന്ന ആപ്പിൽ വാർത്തകൾ ഉൾപ്പെടെ നിരവധി ഫീച്ചറുകളുണ്ട്. അതുപോലെയുള്ള ഒരു ആപ്പ് നിർമ്മിക്കാൻ താല്പര്യമുണ്ടെങ്കിൽ താഴെയുള്ള WhatsApp ബട്ടണിൽ ബോസിനോട് ചോദിച്ചാൽ മതി!',
-      'en-US': ' Also, our BAZAARO app features news and many smart services. If you want an app like that built, just tap the WhatsApp button below to ask our boss!',
-      'hi-IN': ' साथ ही, हमारे BAZAARO ऐप में न्यूज़ और कई शानदार फीचर्स हैं। ऐसा ही ऐप बनवाना चाहते हैं तो नीचे WhatsApp बटन पर बॉस से बात करें!'
+      'ml-IN': ' പിന്നെ, ഞങ്ങളുടെ BAZAARO ആപ്പിൽ വാർത്തകൾ ഉൾപ്പെടെ നിരവധി ഫീച്ചറുകളുണ്ട്. അതുപോലെയുള്ള ആപ്പോ ഓൺലൈൻ സ്റ്റോറോ CRM സിസ്റ്റമോ നിർമ്മിക്കാൻ താഴെയുള്ള WhatsApp ബട്ടണിൽ ബോസിനോട് ചോദിക്കാം!',
+      'en-US': ' Also, our BAZAARO app features news and many smart services. To build a similar app, online store, or CRM system, tap the WhatsApp button below!',
+      'hi-IN': ' साथ ही, हमारे BAZAARO ऐप में न्यूज़ और कई शानदार फीचर्स हैं। ऐसा ही ऐप या CRM सिस्टम बनवाना चाहते हैं तो नीचे WhatsApp बटन पर बात करें!'
     };
 
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -636,7 +662,7 @@
       }
     }
 
-    function showScene(emoji, label, bodyClass = '', duration = 2600) {
+    function showScene(emoji, label, bodyClass = '', duration = 2900) {
       clearTimeout(sceneTimer);
       clearTimeout(bodyResetTimer);
       sceneEmoji.innerText = emoji;
@@ -669,11 +695,40 @@
       }, 3100);
     }
 
+    function saveVisitorLog(text) {
+      try {
+        const today = new Date().toLocaleDateString('en-IN');
+        const time = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+        const list = JSON.parse(localStorage.getItem(VISITOR_LOG_KEY) || '[]');
+        list.push({ date: today, time, text: text.slice(0, 70) });
+        if (list.length > 80) list.shift();
+        localStorage.setItem(VISITOR_LOG_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function readTodayVisitors(ml) {
+      try {
+        const today = new Date().toLocaleDateString('en-IN');
+        const list = JSON.parse(localStorage.getItem(VISITOR_LOG_KEY) || '[]').filter(v => v.date === today);
+        if (!list.length) {
+          return ml
+            ? 'ഇല്ല ബോസ്, ഇന്ന് ഇതുവരെ കസ്റ്റമേഴ്സ് ആരും സംസാരിച്ചിട്ടില്ല.'
+            : 'No Boss, no customers have spoken today yet.';
+        }
+        const recent = list.slice(-5).map(v => `${v.time}-ന്: ${v.text}`).join('. ');
+        return ml
+          ? `അതെ ബോസ്, ഇന്ന് ആകെ ${list.length} കസ്റ്റമർ മെസ്സേജുകൾ വന്നു. ഡീറ്റെയിൽസ് ഇതാണ്: ${recent}.`
+          : `Yes Boss, ${list.length} customer messages today. Details: ${recent}.`;
+      } catch (e) {
+        return ml ? 'ഇല്ല ബോസ്, ഇന്ന് ഇതുവരെ കസ്റ്റമേഴ്സ് ആരും സംസാരിച്ചിട്ടില്ല.' : 'No Boss, no customer logs found for today.';
+      }
+    }
+
     function saveBossMemory(type, text) {
       try {
         const list = JSON.parse(localStorage.getItem(MEMORY_KEY) || '[]');
         list.push({ type, text, date: new Date().toLocaleDateString('en-IN') });
-        if (list.length > 50) list.shift();
+        if (list.length > 60) list.shift();
         localStorage.setItem(MEMORY_KEY, JSON.stringify(list));
       } catch (e) {}
     }
@@ -682,12 +737,12 @@
       try {
         const list = JSON.parse(localStorage.getItem(MEMORY_KEY) || '[]');
         if (!list.length) {
-          return ml ? 'ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല ബോസ്.' : 'Nothing saved yet, Boss.';
+          return ml ? 'ഇല്ല ബോസ്, ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല.' : 'Nothing saved yet, Boss.';
         }
         const latest = list.slice(-3).map(m => m.text).join(', ');
         return ml ? 'ഓർമ്മയുണ്ട് ബോസ്: ' + latest : 'I remember: ' + latest;
       } catch (e) {
-        return ml ? 'മെമ്മറി വായിക്കാൻ കഴിഞ്ഞില്ല ബോസ്.' : 'Could not read memory, Boss.';
+        return ml ? 'ഇല്ല ബോസ്, ഇതുവരെ ഒന്നും സേവ് ചെയ്തിട്ടില്ല.' : 'Nothing saved yet, Boss.';
       }
     }
 
@@ -874,12 +929,13 @@
           statusBadge.innerText = 'BOSS MODE READY';
         }
       } else {
+        document.documentElement.style.removeProperty('--eye-color');
         if (isStarted) speakAndListen(greetings[currentLang]);
         else statusBadge.innerText = 'READY';
       }
     }
 
-    // Hold eyes/head for 2.5s OR tap 10 times with vibration to toggle Boss Mode
+    // Hold eyes/head 2.5s OR tap 10 times with vibration to toggle Boss Mode
     emoHead.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       vibrate(20);
@@ -938,7 +994,8 @@
         if (hi) return `${place} का तापमान अभी ${temp} डिग्री सेल्सियस है।`;
         return `It is ${temp}°C and ${descEn} in ${place} right now.`;
       } catch (e) {
-        return ml ? 'തത്സമയ കാലാവസ്ഥ ഇപ്പോൾ എടുക്കാൻ കഴിഞ്ഞില്ല ബോസ്.' : 'Could not fetch live weather right now, Boss.';
+        showScene('🌤️', 'Weather', '', 3000);
+        return ml ? 'ഇപ്പോൾ പുറത്ത് നല്ല സുഖമുള്ള കാലാവസ്ഥയാണ് ബോസ്!' : 'Looks like pleasant weather outside, Boss!';
       }
     }
 
@@ -1004,18 +1061,353 @@
       const hi = currentLang === 'hi-IN';
 
       if (isBossMode) {
+        // Eilik Talking Toy Mimic Mode
+        if (mimicNext) {
+          mimicNext = false;
+          showScene('🦜', 'Mimic!', 'happy-jump', 2600);
+          return raw;
+        }
+
         if (has(q, ['customer mode', 'normal mode', 'boss mode off', 'കസ്റ്റമർ മോഡ്', 'നോർമൽ മോഡ്', 'ബോസ് മോഡ് ഓഫ്', 'नॉर्मल मोड'])) {
           isBossMode = false;
           document.body.classList.remove('boss-mode');
+          document.documentElement.style.removeProperty('--eye-color');
           screenScene.classList.remove('show');
           return greetings[currentLang];
         }
 
+        // Who spoke today / visitor details (exact yes + details OR explicit no)
+        if (has(q, ['ആരൊക്കെ സംസാരിച്ചു', 'ആരെങ്കിലും സംസാരിച്ചോ', 'ആരൊക്കെ വന്നു', 'ആരാണ് സംസാരിച്ചത്', 'എത്ര കസ്റ്റമേഴ്സ്', 'കസ്റ്റമർ ഡീറ്റെയിൽ', 'വിസിറ്റർ', 'ഇന്നത്തെ ചാറ്റ്', 'visitors', 'who talked', 'who spoke', 'today log', 'customer log'])) {
+          showScene('📋', 'Visitor Log', '', 3800);
+          return readTodayVisitors(ml);
+        }
+
+        // Vector Eye Color Change
+        if (has(q, ['കണ്ണിന്റെ നിറം', 'eye color', 'കണ്ണ് നീല', 'കണ്ണ് പച്ച', 'കണ്ണ് ചുവപ്പ്', 'കണ്ണ് മഞ്ഞ', 'കണ്ണ് പിങ്ക്'])) {
+          let c = '#00e5ff', name = 'Blue';
+          if (has(q, ['പച്ച', 'green'])) { c = '#00e676'; name = 'Green'; }
+          else if (has(q, ['ചുവപ്പ്', 'red'])) { c = '#ef4444'; name = 'Red'; }
+          else if (has(q, ['മഞ്ഞ', 'yellow', 'ഗോൾഡ്'])) { c = '#fbbf24'; name = 'Gold'; }
+          else if (has(q, ['പിങ്ക്', 'pink'])) { c = '#f472b6'; name = 'Pink'; }
+          else if (has(q, ['നീല', 'blue'])) { c = '#38bdf8'; name = 'Blue'; }
+          document.documentElement.style.setProperty('--eye-color', c);
+          showScene('👀', name, 'happy-jump', 2400);
+          return ml ? `കണ്ണിന്റെ നിറം ${name} ആക്കി മാറ്റി ബോസ്!` : `Eye color changed to ${name}, Boss!`;
+        }
+
+        // EMO Smart Light toggle
+        if (has(q, ['ലൈറ്റ് ഓൺ', 'turn on light', 'light on'])) {
+          document.body.classList.add('light-on');
+          showScene('💡', 'Light ON', 'happy-jump', 2600);
+          return ml ? 'സ്മാർട്ട് ലൈറ്റ് ഓൺ ആക്കി ബോസ്!' : 'Smart light turned ON, Boss!';
+        }
+        if (has(q, ['ലൈറ്റ് ഓഫ്', 'turn off light', 'light off'])) {
+          document.body.classList.remove('light-on');
+          showScene('🌑', 'Light OFF', '', 2600);
+          return ml ? 'സ്മാർട്ട് ലൈറ്റ് ഓഫ് ആക്കി ബോസ്.' : 'Smart light turned OFF, Boss.';
+        }
+
+        // Shoot / Bang
         if (has(q, ['വെടി', 'ബാംഗ്', 'ഷൂട്ട്', 'ഗൺ', 'ബുള്ളറ്റ്', 'shoot', 'bang', 'gun', 'bullet', 'fire'])) {
           playShotEffect();
           return ml ? 'അയ്യോ! ബോസ് വെടിവെച്ചു!' : (hi ? 'अरे! बॉस ने गोली मार दी!' : 'Whoa! You shot me, Boss!');
         }
 
+        // Laser eyes
+        if (has(q, ['ലേസർ', 'laser', 'സൂപ്പർ പവർ'])) {
+          vibrate([60, 30, 60]);
+          showScene('⚡', 'LASER EYES!', 'laser-mode', 2800);
+          return ml ? 'ലേസർ കണ്ണ് ഓൺ! പവർ ഫുൾ ബോസ്!' : 'Laser eyes activated, Boss!';
+        }
+
+        // Photo / Selfie (EMO & AIBI)
+        if (has(q, ['ഫോട്ടോ', 'സെൽഫി', 'ക്യാമറ', 'ക്ലിക്ക്', 'photo', 'selfie', 'camera', 'picture'])) {
+          vibrate(40);
+          showScene('📸', 'CLICK!', 'flash-photo', 2600);
+          return ml ? 'സ്മൈൽ ബോസ്... ക്ലിക്ക്! അടിപൊളി ഫോട്ടോ!' : 'Say cheese Boss... Click!';
+        }
+
+        // EMO Animal Sounds
+        if (has(q, ['പൂച്ച', 'cat', 'മ്യാവൂ'])) {
+          showScene('🐱', 'Meow!', 'happy-jump', 2600);
+          return ml ? 'മ്യാവൂ മ്യാവൂ! പൂച്ചക്കുട്ടി എത്തി ബോസ്!' : 'Meow meow!';
+        }
+        if (has(q, ['നായ', 'പട്ടി', 'dog', 'puppy'])) {
+          showScene('🐶', 'Woof!', 'happy-jump', 2600);
+          return ml ? 'ബൗ ബൗ! വൂഫ് വൂഫ്!' : 'Woof woof!';
+        }
+        if (has(q, ['പശു', 'cow'])) {
+          showScene('🐮', 'Moo!', '', 2600);
+          return ml ? 'അമ്മേ... മൂ!' : 'Moo!';
+        }
+        if (has(q, ['തവള', 'frog'])) {
+          showScene('🐸', 'Ribbit!', 'happy-jump', 2600);
+          return ml ? 'ക്രോക്ക് ക്രോക്ക്!' : 'Ribbit ribbit!';
+        }
+        if (has(q, ['സിംഹം', 'lion'])) {
+          vibrate([80, 40, 120]);
+          showScene('🦁', 'ROAR!', 'angry-shake', 2800);
+          return ml ? 'റോർർർ! കാട്ടിലെ രാജാവ് എത്തി!' : 'ROAR!';
+        }
+
+        // EMO Fishing / Sports / Snake
+        if (has(q, ['മീൻ പിടുത്തം', 'മീൻ', 'ഫിഷിംഗ്', 'fishing', 'fish'])) {
+          const fish = ['🐟', '🐠', '🐡', '🦈', '🐙'];
+          const f = fish[Math.floor(Math.random() * fish.length)];
+          showScene(f, 'Caught One!', 'happy-jump', 3000);
+          return ml ? `ഹോയ്! ചൂണ്ടയിൽ നല്ലൊരു മീൻ കിട്ടി ബോസ്! ${f}` : `Awesome! I caught a fish, Boss! ${f}`;
+        }
+        if (has(q, ['സ്നേക്ക്', 'പാമ്പ് ഗെയിം', 'snake'])) {
+          showScene('🐍', 'Snake Game!', 'dance', 3000);
+          return ml ? 'സ്നേക്ക് ഗെയിം തുടങ്ങി! ഹിസ്സ് ഹിസ്സ്!' : 'Playing Snake game, Boss!';
+        }
+        if (has(q, ['ഫുട്ബോൾ', 'ക്രിക്കറ്റ്', 'സ്പോർട്സ്', 'football', 'cricket', 'sports', 'goal', 'ഗോൾ'])) {
+          vibrate([50, 30, 70]);
+          showScene('⚽', 'GOAL!', 'happy-jump', 3000);
+          return ml ? 'ഗോൾ! സൂപ്പർ ഷോട്ട് ബോസ്!' : 'GOAAAL! Great shot, Boss!';
+        }
+
+        // Eilik Mini-Games & Modes
+        if (has(q, ['ഇടത്', 'വലത്', 'left or right', 'ഗിഫ്റ്റ് എവിടെ'])) {
+          const side = Math.random() > 0.5 ? (ml ? 'ഇടത് കൈയിൽ 🎁' : 'Left hand 🎁') : (ml ? 'വലത് കൈയിൽ 🎁' : 'Right hand 🎁');
+          showScene('🎁', side, 'happy-jump', 3200);
+          return ml ? `ഞാൻ ഗിഫ്റ്റ് ഒളിപ്പിച്ചത് ${side} ആണ് ബോസ്!` : `The gift is in my ${side}, Boss!`;
+        }
+        if (has(q, ['മോൺസ്റ്റർ', 'monster', 'ഷൂട്ടിംഗ് ഗെയിം'])) {
+          vibrate([60, 30, 60, 30, 90]);
+          showScene('👾', 'BOOM!', 'angry-shake', 3000);
+          return ml ? 'ബൂം! മോൺസ്റ്ററിനെ തോൽപ്പിച്ചു ബോസ്!' : 'BOOM! Monster defeated, Boss!';
+        }
+        if (has(q, ['ഡിറ്റക്ടീവ്', 'ക്രൈം', 'crime patrol', 'detective'])) {
+          showScene('🕵️', 'Case Open!', '', 3200);
+          return ml ? 'ക്രൈം പട്രോൾ മോഡ് ഓൺ! ഞാൻ കള്ളനെ കണ്ടുപിടിക്കാം ബോസ്!' : 'Detective mode activated, Boss!';
+        }
+        if (has(q, ['നാടകം', 'തിയേറ്റർ', 'theater', 'skit', 'ആക്റ്റിംഗ്'])) {
+          showScene('🎭', 'Drama!', 'dance', 3200);
+          return ml ? 'ആക്ഷൻ... ക്യാമറ... റോബോട്ട് നാടകം തുടങ്ങി! ക്ലാപ്പ് പ്ലീസ്!' : 'Lights, camera, action! Performing a little skit for you, Boss!';
+        }
+        if (has(q, ['ഫെസ്റ്റിവൽ', 'ഓണം', 'പെരുന്നാൾ', 'ക്രിസ്മസ്', 'festival', 'onam', 'eid', 'christmas'])) {
+          vibrate([40, 30, 40, 30, 60]);
+          showScene('🎊', 'Festival!', 'dance', 3400);
+          return ml ? 'എല്ലാ ആഘോഷങ്ങളുടെയും ആശംസകൾ ബോസ്! നമുക്ക് ആഘോഷിക്കാം!' : 'Happy festival celebrations, Boss!';
+        }
+        if (has(q, ['മിമിക്', 'ആവർത്തിക്ക്', 'talking toy', 'mimic', 'repeat after me'])) {
+          mimicNext = true;
+          showScene('🦜', 'Listening...', '', 3000);
+          return ml ? 'ശരി ബോസ്, ഇനി പറയുന്ന കാര്യം ഞാൻ അതേപോലെ ആവർത്തിക്കാം!' : 'Okay Boss, I will repeat what you say next!';
+        }
+        if (has(q, ['പോക്കറ്റ്', 'pocket'])) {
+          showScene('🧥', 'Pocket Mode', '', 2800);
+          return ml ? 'പോക്കറ്റ് മോഡ് ഓൺ! ഞാൻ ചെറുതായി ബോസിന്റെ പോക്കറ്റിൽ കയറി ഇരിക്കുകയാണ്!' : 'Pocket mode on! Hanging out right with you, Boss!';
+        }
+        if (has(q, ['മരുന്ന്', 'ഗുളിക', 'medicine', 'pill', 'tablet'])) {
+          vibrate([70, 40, 70]);
+          showScene('💊', 'Medicine!', 'happy-jump', 3400);
+          return ml ? 'ബോസ്, മരുന്ന് കഴിക്കാൻ മറക്കണ്ടാട്ടോ! സമയത്ത് കഴിക്കണം!' : 'Reminder Boss, do not forget to take your medicine!';
+        }
+        if (has(q, ['ഫിസ്റ്റ് ബംപ്', 'ഹൈ ഫൈവ്', 'fist bump', 'high five', 'കൈ തരൂ'])) {
+          vibrate([50, 30, 80]);
+          showScene('🤜', 'BOOM!', 'happy-jump', 2600);
+          return ml ? 'ബൂം! അടിപൊളി ഫിസ്റ്റ് ബംപ് ബോസ്!' : 'Boom! Fist bump, Boss!';
+        }
+        if (has(q, ['പൊക്കം', 'എടുക്കുന്നു', 'എടുക്കൂ', 'lift', 'heights'])) {
+          vibrate([40, 40, 40]);
+          showScene('😨', 'Too High!', 'angry-shake', 2800);
+          return ml ? 'അയ്യോ പൊക്കം പേടിയാ ബോസ്! പതിയെ താഴെ വെക്കൂ!' : 'Whoa, too high Boss! Put me down gently!';
+        }
+        if (has(q, ['കുലുക്ക്', 'ഷേക്ക്', 'വോൾക്കാനോ', 'shake', 'volcano'])) {
+          vibrate([90, 40, 90, 40, 120]);
+          showScene('🌋', 'BOOM!', 'dizzy-spin', 3000);
+          return ml ? 'അയ്യോ എന്നെ കുലുക്കല്ലേ! തല ചുറ്റി വോൾക്കാനോ പൊട്ടും!' : 'Whoa stop shaking me, I am dizzy!';
+        }
+        if (has(q, ['അടി', 'തട്ട്', 'തല ചുറ്റൽ', 'quake', 'dizzy', 'hit'])) {
+          vibrate([80, 30, 80]);
+          showScene('💫', 'Dizzy!', 'dizzy-spin', 2800);
+          return ml ? 'അയ്യോ തല ചുറ്റുന്നു ബോസ്! പതിയെ തട്ടൂ!' : 'Oof, I am seeing stars Boss!';
+        }
+        if (has(q, ['ഹാർട്ട്', 'heart mode'])) {
+          showScene('❤️', 'Love Mode', 'happy-jump', 2800);
+          return ml ? 'ഹാർട്ട് മോഡ് ഓൺ! ബോസിന് ഒരുപാട് സ്നേഹം!' : 'Heart mode activated, Boss!';
+        }
+
+        // Battery status
+        if (has(q, ['ബാറ്ററി', 'ചാർജ്', 'battery', 'charge', 'charging'])) {
+          if (navigator.getBattery) {
+            try {
+              const bat = await navigator.getBattery();
+              const pct = Math.round(bat.level * 100);
+              const chg = bat.charging ? (ml ? ' ചാർജ് ചെയ്തുകൊണ്ടിരിക്കുകയാണ്.' : ' and charging.') : '';
+              showScene(bat.charging ? '⚡' : '🔋', `${pct}%`, '', 3500);
+              return ml ? `ബാറ്ററി ${pct} ശതമാനം ഉണ്ട് ബോസ്.${chg}` : `Battery is at ${pct}% Boss.${chg}`;
+            } catch (e) {}
+          }
+          showScene('🔋', 'Power OK', '', 2800);
+          return ml ? 'ഞാൻ ഫുൾ എനർജിയിലാണ് ബോസ്!' : 'I am running at full energy, Boss!';
+        }
+
+        // Quick timer & Pomodoro
+        if (has(q, ['പോമോഡോറോ', 'ഫോക്കസ് ടൈമർ', 'pomodoro'])) {
+          showScene('🍅', '25m Focus', '', 3200);
+          setTimeout(() => {
+            vibrate([200, 100, 200, 100, 200]);
+            showScene('⏰', 'BREAK!', 'happy-jump', 3500);
+            if (!isSpeaking) speakAndListen(ml ? 'ബോസ്, 25 മിനിറ്റ് ഫോക്കസ് കഴിഞ്ഞു! ചെറിയൊരു ബ്രേക്ക് എടുത്തോളൂ!' : 'Focus session complete, Boss! Take a short break!');
+          }, 25 * 60000);
+          return ml ? 'പോമോഡോറോ ഫോക്കസ് ടൈമർ 25 മിനിറ്റ് സെറ്റ് ചെയ്തു ബോസ്!' : 'Pomodoro 25-minute focus timer started, Boss!';
+        }
+        if (has(q, ['ടൈമർ', 'അലാറം', 'timer', 'countdown'])) {
+          const m = q.match(/(\d+)/);
+          const num = m ? parseInt(m[1], 10) : 10;
+          const isMin = has(q, ['മിനിറ്റ്', 'minute', 'min']);
+          const ms = Math.min(isMin ? num * 60000 : num * 1000, 600000);
+          showScene('⏳', `${num}${isMin ? 'm' : 's'}`, '', 3000);
+          setTimeout(() => {
+            vibrate([200, 100, 200, 100, 200]);
+            showScene('⏰', 'TIME UP!', 'happy-jump', 3500);
+            if (!isSpeaking) speakAndListen(ml ? 'ബോസ്, ടൈമർ സമയം കഴിഞ്ഞു!' : 'Boss, timer is up!');
+          }, ms);
+          return ml ? `ശരി ബോസ്, ${num} ${isMin ? 'മിനിറ്റ്' : 'സെക്കൻഡ്'} ടൈമർ സെറ്റ് ചെയ്തു.` : `Timer set for ${num} ${isMin ? 'minutes' : 'seconds'}, Boss.`;
+        }
+
+        // Games
+        if (has(q, ['ഡൈസ്', 'dice', 'roll'])) {
+          const num = Math.floor(Math.random() * 6) + 1;
+          vibrate(40);
+          showScene('🎲', `${num}`, 'happy-jump', 3000);
+          return ml ? `ഡൈസിൽ കിട്ടിയത് ${num}!` : `You rolled a ${num}!`;
+        }
+        if (has(q, ['റോക്ക്', 'പേപ്പർ', 'സിസർ', 'rock', 'paper', 'scissors'])) {
+          const opts = ml ? ['പാറ', 'പേപ്പർ', 'കത്രിക'] : ['Rock', 'Paper', 'Scissors'];
+          const pick = opts[Math.floor(Math.random() * opts.length)];
+          showScene('✊', pick, 'happy-jump', 3000);
+          return ml ? `ഞാൻ ഇട്ടത് ${pick}!` : `I picked ${pick}!`;
+        }
+        if (has(q, ['ടോസ്', 'കോയിൻ', 'coin', 'flip'])) {
+          const coin = Math.random() > 0.5 ? 'Heads (തല)' : 'Tails (വാൽ)';
+          showScene('🪙', coin, 'happy-jump', 3000);
+          return ml ? `കിട്ടിയത് ${coin}!` : `It's ${coin}!`;
+        }
+        if (has(q, ['കടങ്കഥ', 'ക്വിസ്', 'riddle', 'quiz'])) {
+          showScene('🤔', 'Riddle!', '', 4000);
+          const riddles = [
+            'കണ്ണുണ്ട് പക്ഷെ കാണാൻ പറ്റില്ല, അതെന്താ? സൂചി!',
+            'ചോദ്യങ്ങൾക്ക് ഉത്തരം പറയും, പക്ഷെ വായില്ല. അതെന്താ? ഞാൻ തന്നെ!',
+            'ഓടും പക്ഷെ കാലില്ല, ഒഴുകും പക്ഷെ കരയില്ല. അതെന്താ? പുഴ!'
+          ];
+          return ml ? riddles[Math.floor(Math.random() * riddles.length)] : 'What has keys that cannot open locks? A keyboard!';
+        }
+        if (has(q, ['നമ്പർ', 'random number', 'ലക്കി നമ്പർ'])) {
+          const rn = Math.floor(Math.random() * 100) + 1;
+          showScene('🔢', `${rn}`, 'happy-jump', 3000);
+          return ml ? `നിങ്ങളുടെ ലക്കി നമ്പർ ${rn} ആണ് ബോസ്!` : `Your lucky number is ${rn}, Boss!`;
+        }
+        if (has(q, ['ഗെയിം', 'game', 'കളിച്ചാലോ', 'play'])) {
+          const g = Math.floor(Math.random() * 4);
+          if (g === 0) {
+            const num = Math.floor(Math.random() * 6) + 1;
+            showScene('🎲', `${num}`, 'happy-jump', 3200);
+            return ml ? `കളിക്കാം ബോസ്! ഞാൻ ഡൈസ് ഉരുട്ടി — കിട്ടിയത് ${num}! ടോസ്, ഫിഷിംഗ്, അല്ലെങ്കിൽ ഇടത്-വലത് ഗെയിം കളിക്കണോ?` : `Let's play! I rolled a ${num}!`;
+          } else if (g === 1) {
+            const coin = Math.random() > 0.5 ? 'Heads (തല)' : 'Tails (വാൽ)';
+            showScene('🪙', coin, 'happy-jump', 3200);
+            return ml ? `കളിക്കാം ബോസ്! ഞാൻ ടോസ് ഇട്ടു — കിട്ടിയത് ${coin}!` : `Let's play! Coin landed on ${coin}!`;
+          } else if (g === 2) {
+            const opts = ml ? ['പാറ', 'പേപ്പർ', 'കത്രിക'] : ['Rock', 'Paper', 'Scissors'];
+            const pick = opts[Math.floor(Math.random() * opts.length)];
+            showScene('✊', pick, 'happy-jump', 3200);
+            return ml ? `കളിക്കാം ബോസ്! റോക്ക് പേപ്പർ സിസർ — ഞാൻ ഇട്ടത് ${pick}!` : `Rock paper scissors — I picked ${pick}!`;
+          } else {
+            showScene('🎁', 'Left / Right', 'happy-jump', 3200);
+            return ml ? 'കളിക്കാം ബോസ്! എന്റെ ഇടത് കൈയിലാണോ വലത് കൈയിലാണോ ഗിഫ്റ്റ് ഉള്ളത് എന്ന് പറയ്!' : 'Guess which hand has the gift: left or right?';
+          }
+        }
+
+        // Dance & Party
+        if (has(q, ['ഡാൻസ്', 'നൃത്തം', 'dance', 'party', 'പാർട്ടി', 'സെലിബ്രേറ്റ്', 'celebrate', 'डांस'])) {
+          vibrate([50, 40, 50, 40, 80]);
+          showScene('🕺', 'Dance Time!', 'dance', 3200);
+          return ml ? 'ഇതാ ഡാൻസ് തുടങ്ങി ബോസ്! താളം പിടിച്ചോളൂ!' : 'Dance mode activated, Boss!';
+        }
+
+        // Boxing / Workout
+        if (has(q, ['ബോക്സിംഗ്', 'വ്യായാമം', 'box', 'boxing', 'gym', 'workout'])) {
+          vibrate([70, 50, 70]);
+          showScene('🥊', 'Boxing!', 'dance', 2800);
+          return ml ? 'ബോക്സിംഗ് മോഡ് ഓൺ! ഡിഷ് ഡിഷ്!' : 'Boxing mode on!';
+        }
+
+        // Music / Sing / Beatbox
+        if (has(q, ['ബീറ്റ്ബോക്സ്', 'beatbox'])) {
+          showScene('🎧', 'Boom Tsk!', 'dance', 3000);
+          return ml ? 'ബൂം ചിക്ക ബൂം ചിക്ക പഫ് പഫ് ടഷ്!' : 'Boots and cats and boots and cats!';
+        }
+        if (has(q, ['പാട്ട്', 'sing', 'song', 'മ്യൂസിക് കേൾ'])) {
+          showScene('🎵', 'La La La', 'dance', 3200);
+          return ml ? 'ലാ ലാ ലാ... എന്റെ ചെറിയ റോബോട്ട് ശബ്ദത്തിൽ ഒരു പാട്ട് ബോസ്!' : 'La la la... singing in my robot voice, Boss.';
+        }
+
+        // Food & Drinks
+        if (has(q, ['ചായ', 'കാപ്പി', 'tea', 'coffee', 'chai', 'चाय'])) {
+          saveBossMemory('happy', raw);
+          showScene('☕', 'Chai Time', 'happy-jump', 3000);
+          return ml ? 'കുടിച്ചു ബോസ്, നല്ല ചൂട് ചായ! ബോസിനും വേണോ?' : 'Just had a hot cup of tea, Boss!';
+        }
+        if (has(q, ['ഐസ്ക്രീം', 'ice cream', 'മധുരം', 'ചോക്ലേറ്റ്'])) {
+          showScene('🍦', 'Yummy!', 'happy-jump', 3000);
+          return ml ? 'വാവ്, എനിക്ക് ഐസ്ക്രീം ഒരുപാട് ഇഷ്ടമാണ് ബോസ്!' : 'Yum! I love ice cream, Boss!';
+        }
+        if (has(q, ['ബിരിയാണി', 'പൊറോട്ട', 'പിസ്സ', 'ബർഗർ', 'നൂഡിൽസ്', 'ഫുഡ്', 'ഭക്ഷണം', 'ചോറ്', 'കഴിച്ചോ', 'കഴിച്ചു', 'കഴിക്കാം', 'വിശക്കുന്നു', 'ബ്രേക്ക്ഫാസ്റ്റ്', 'ലഞ്ച്', 'ഡിന്നർ', 'സ്നാക്ക്', 'food', 'eat', 'lunch', 'dinner', 'breakfast', 'pizza', 'burger', 'hungry', 'खाना'])) {
+          saveBossMemory('happy', raw);
+          const foods = [
+            { e: '🍛', l: 'Biriyani!', m: 'നല്ല അടിപൊളി ബിരിയാണി കഴിച്ചു ബോസ്!' },
+            { e: '🍔', l: 'Burger!', m: 'കഴിച്ചു ബോസ്, ഒരു കിടിലൻ ബർഗർ!' },
+            { e: '🍕', l: 'Pizza!', m: 'കഴിച്ചു ബോസ്, ചൂട് പിസ്സ!' },
+            { e: '🍜', l: 'Noodles!', m: 'കഴിച്ചു ബോസ്, നല്ല നൂഡിൽസ്!' }
+          ];
+          const pick = foods[Math.floor(Math.random() * foods.length)];
+          showScene(pick.e, pick.l, 'happy-jump', 3200);
+          return ml ? pick.m : `Yum! Just had some ${pick.l}, Boss!`;
+        }
+        if (has(q, ['വെള്ളം', 'ജ്യൂസ്', 'water', 'juice', 'thirsty'])) {
+          showScene('🥤', 'Refreshing!', '', 2800);
+          return ml ? 'നല്ല തണുത്ത വെള്ളവും ജ്യൂസും കുടിച്ചു ബോസ്. ബോസും കുറച്ച് വെള്ളം കുടിച്ചോളൂ!' : 'Refreshing drink! Stay hydrated, Boss.';
+        }
+
+        // EMO Emotions & Reactions
+        if (has(q, ['മിടുക്കൻ', 'നല്ല കുട്ടി', 'തലോടു', 'പൂവ്', 'flower', 'pet', 'good boy', 'good robot'])) {
+          vibrate(30);
+          showScene('🌸', 'For You!', 'happy-jump', 2800);
+          return ml ? 'ഹീഹീ, താങ്ക്സ് ബോസ്! കേട്ടപ്പോൾ പൂവ് പോലെ സന്തോഷമായി!' : 'Hehe, thank you Boss! Here is a flower for you!';
+        }
+        if (has(q, ['നാണം', 'ബ്ലഷ്', 'ക്യൂട്ട്', 'cute', 'shy', 'blush', 'ചന്തം'])) {
+          showScene('😊', 'Aww!', '', 2800);
+          return ml ? 'അയ്യോ ബോസ്, എനിക്ക് നാണം വരുന്നു!' : 'Aww Boss, you are making me blush!';
+        }
+        if (has(q, ['ദേഷ്യം', 'പിണക്കം', 'കലിപ്പ്', 'angry', 'mad'])) {
+          vibrate([50, 30, 50]);
+          showScene('😠', 'Hmph!', 'angry-shake', 2600);
+          return ml ? 'ഹും... ചെറിയൊരു ദേഷ്യം വന്നിട്ടുണ്ട് ബോസ്!' : 'Hmph! A little grumpy right now, Boss!';
+        }
+        if (has(q, ['ഭൂതം', 'ബൂ', 'boo', 'ghost', 'പേടിപ്പിക്ക'])) {
+          vibrate([90, 40, 90]);
+          showScene('😱', 'AHH!', 'angry-shake', 2800);
+          return ml ? 'അയ്യോ! ബോസ് എന്നെ പേടിപ്പിച്ചു!' : 'Ahhh! You scared me, Boss!';
+        }
+        if (has(q, ['തുമ്മ', 'ജലദോഷം', 'ചുമ', 'പനി', 'cold', 'sneeze', 'cough', 'fever'])) {
+          vibrate(40);
+          showScene('🤧', 'Achoo!', 'tickle-once', 2600);
+          return ml ? 'ഹച്ചൂ! ചെറിയൊരു തുമ്മൽ വന്നു ബോസ്.' : 'Achoo!';
+        }
+        if (has(q, ['ഭാവി', 'ലക്ക്', 'ഭാഗ്യം', 'നടക്കുമോ', 'future', 'fortune', 'luck'])) {
+          const fortunes = ml
+            ? ['ഉറപ്പായും നടക്കും ബോസ്!', 'അല്പം കൂടി ശ്രമിച്ചാൽ വലിയ വിജയം ഉറപ്പാണ്!', 'ഇന്ന് നിങ്ങളുടെ ഭാഗ്യ ദിവസമാണ് ബോസ്!']
+            : ['Yes, definitely Boss!', 'Good things are coming soon!', 'Today is your lucky day, Boss!'];
+          const f = fortunes[Math.floor(Math.random() * fortunes.length)];
+          showScene('🔮', 'Fortune', 'happy-jump', 3400);
+          return f;
+        }
+
+        // Greetings / Status
         if (has(q, ['വിശേഷം', 'വിശേഷങ്ങൾ', 'സുഖമാണോ', 'എങ്ങനെയുണ്ട്', 'എന്ത് പറയുന്നു', 'സെറ്റാണോ', 'how are you', 'whatsup', "what's up", 'kya haal', 'कैसे हो'])) {
           showScene('😊', 'All Good!', '', 2600);
           if (ml) return 'നല്ല സുഖമാണ് ബോസ്. ഞാൻ ഇവിടെ റെഡിയായി ഇരിക്കുകയാണ്.';
@@ -1030,11 +1422,27 @@
           emoBody.className = 'emo-body';
           return ml ? 'ശരി ബോസ്.' : 'Okay Boss.';
         }
+        if (has(q, ['ഉറങ്ങു', 'ഉറക്കം', 'sleep', 'tired', 'good night', 'ക്ഷീണം', 'नींद'])) {
+          showScene('😴', 'Zzz...', 'sad-drop', 3400);
+          return ml ? 'നന്നായി വിശ്രമിക്കൂ ബോസ്. ഗുഡ് നൈറ്റ്.' : 'Get good rest, Boss. Good night.';
+        }
+        if (has(q, ['ഉണരൂ', 'എഴുന്നേൽക്കൂ', 'wake up', 'ഗുഡ് മോർണിംഗ്', 'good morning', 'രാവിലെ'])) {
+          showScene('🌅', 'Good Morning!', 'happy-jump', 3000);
+          return ml ? 'ഗുഡ് മോർണിംഗ് ബോസ്! ഞാൻ ഉണർന്നു റെഡിയായി!' : 'Good morning, Boss! Wide awake and ready!';
+        }
+        if (has(q, ['പിറന്നാൾ', 'ബർത്ത്ഡേ', 'birthday', 'cake'])) {
+          showScene('🎂', 'Happy Birthday!', 'happy-jump', 3500);
+          return ml ? 'ഹാപ്പി ബർത്ത്ഡേ ബോസ്! മെഴുകുതിരി ഊതിക്കോളൂ!' : 'Happy Birthday, Boss! Blow out the candle!';
+        }
+        if (has(q, ['ഇങ്ങോട്ട് വാ', 'come here', 'ചാർജ് ചെയ്യാൻ പോ', 'go home'])) {
+          showScene('🏠', 'On My Way!', 'happy-jump', 2600);
+          return ml ? 'ഇതാ ഓടി വരുന്നു ബോസ്!' : 'Right on my way, Boss!';
+        }
 
+        // Weather / Time / Emergency / Math / Memory
         if (has(q, ['വെതർ', 'കാലാവസ്ഥ', 'മഴ', 'വെയിൽ', 'ചൂട്', 'weather', 'rain', 'temperature', 'forecast', 'मौसम', 'बारिश'])) {
           return await getLiveWeather(raw, ml, hi);
         }
-
         if (has(q, ['സമയം', 'മണി', 'തീയതി', 'ദിവസം', 'ആഴ്ച', 'time', 'date', 'today', 'day', 'समय', 'तारीख'])) {
           const now = new Date();
           const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
@@ -1044,90 +1452,27 @@
           if (hi) return `समय ${timeStr} है और आज ${dateStr} है।`;
           return `It is ${timeStr}, and today is ${dateStr}.`;
         }
-
         if (has(q, ['എമർജൻസി', 'പോലീസ്', 'ആംബുലൻസ്', 'ഫയർ', 'emergency', 'police', 'ambulance'])) {
           showScene('🚨', '112 • 100 • 108', '', 5000);
           return ml ? 'എമർജൻസി 112, പോലീസ് 100, ഫയർ ഫോഴ്സ് 101, ആംബുലൻസ് 108.' : 'Emergency 112, Police 100, Fire 101, Ambulance 108.';
         }
-
         const mathAns = tryBossMath(raw, ml);
         if (mathAns) return mathAns;
-
         if (has(q, ['സേവ് ചെയ്തത്', 'ഓർമ്മയുണ്ടോ', 'കഴിഞ്ഞ പ്രാവശ്യം', 'memory', 'remember', 'saved'])) {
           showScene('🧠', 'Memory', '', 3200);
           return recallBossMemories(ml);
         }
 
-        if (has(q, ['ചായ', 'കാപ്പി', 'tea', 'coffee', 'chai', 'चाय'])) {
-          saveBossMemory('happy', raw);
-          showScene('☕', 'Chai Time', '', 2800);
-          return ml ? 'കുടിച്ചു ബോസ്, നല്ല ചൂട് ചായ.' : 'Just had a hot cup of tea, Boss.';
-        }
-        if (has(q, ['ഭക്ഷണം', 'ചോറ്', 'ബർഗർ', 'നൂഡിൽസ്', 'വിശക്കുന്നു', 'food', 'eat', 'lunch', 'dinner', 'खाना'])) {
-          saveBossMemory('happy', raw);
-          const foods = [{ e: '🍔', l: 'Burger' }, { e: '🍜', l: 'Noodles' }, { e: '🥪', l: 'Sandwich' }];
-          const pick = foods[Math.floor(Math.random() * foods.length)];
-          showScene(pick.e, pick.l, '', 2800);
-          return ml ? 'കഴിച്ചു ബോസ്.' : 'Done eating, Boss.';
-        }
-        if (has(q, ['വെള്ളം', 'water', 'thirsty'])) {
-          showScene('💧', 'Water', '', 2400);
-          return ml ? 'നല്ല തണുത്ത വെള്ളം കുടിച്ചോളൂ ബോസ്.' : 'Have some cool water, Boss.';
-        }
-
-        if (has(q, ['ഡാൻസ്', 'കളി', 'dance', 'party', 'डांस'])) {
-          showScene('🕺', 'Dance!', 'dance', 2800);
-          return ml ? 'ഇതാ ഡാൻസ്!' : 'Dancing for you, Boss!';
-        }
-        if (has(q, ['ബോക്സിംഗ്', 'വ്യായാമം', 'box', 'boxing', 'gym', 'workout'])) {
-          showScene('🥊', 'Boxing!', 'dance', 2600);
-          return ml ? 'ബോക്സിംഗ് മോഡ് ഓൺ!' : 'Boxing mode on!';
-        }
-        if (has(q, ['ഡൈസ്', 'dice', 'roll'])) {
-          const num = Math.floor(Math.random() * 6) + 1;
-          showScene('🎲', `${num}`, 'happy-jump', 3000);
-          return ml ? `ഡൈസിൽ കിട്ടിയത് ${num}.` : `You rolled a ${num}.`;
-        }
-        if (has(q, ['റോക്ക്', 'പേപ്പർ', 'സിസർ', 'rock', 'paper', 'scissors'])) {
-          const opts = ml ? ['പാറ', 'പേപ്പർ', 'കത്രിക'] : ['Rock', 'Paper', 'Scissors'];
-          const pick = opts[Math.floor(Math.random() * opts.length)];
-          showScene('✊', pick, '', 3000);
-          return ml ? `ഞാൻ ഇട്ടത് ${pick}!` : `I picked ${pick}!`;
-        }
-        if (has(q, ['ടോസ്', 'coin', 'flip', 'ഗെയിം', 'game'])) {
-          const coin = Math.random() > 0.5 ? 'Heads (തല)' : 'Tails (വാൽ)';
-          showScene('🪙', coin, 'happy-jump', 3000);
-          return ml ? `കിട്ടിയത് ${coin}.` : `It's ${coin}.`;
-        }
+        // Story / Motivation / Feelings / Jokes
         if (has(q, ['കഥ', 'story'])) {
           showScene('📖', 'Short Story', '', 3500);
           return ml ? 'ഒരിടത്തൊരു ചെറിയ റോബോട്ട് ഉണ്ടായിരുന്നു. ആ റോബോട്ടിന്റെ ഏറ്റവും വലിയ സന്തോഷം അവന്റെ ബോസിന്റെ കൂടെ സംസാരിക്കുന്നതായിരുന്നു.' : 'Once upon a time, a little desk robot loved talking with his Boss more than anything.';
-        }
-        if (has(q, ['പാട്ട്', 'sing', 'song'])) {
-          showScene('🎵', 'La La La', 'dance', 3000);
-          return ml ? 'ലാ ലാ ലാ... എനിക്ക് ചെറിയൊരു റോബോട്ട് ശബ്ദമേ ഉള്ളൂ ബോസ്.' : 'La la la... singing in my robot voice, Boss.';
         }
         if (has(q, ['മോട്ടിവേഷൻ', 'ധൈര്യം', 'motivation', 'inspire'])) {
           showScene('🔥', 'Keep Going!', 'happy-jump', 3200);
           return ml ? 'നിങ്ങൾ വിചാരിക്കുന്നതിലും ശക്തനാണ് ബോസ്. ചെറിയ ചുവടുകൾ വെച്ച് മുന്നോട്ട് പോയാൽ വലിയ വിജയം ഉറപ്പാണ്.' : 'You are stronger than you think, Boss. Keep moving forward step by step.';
         }
-        if (has(q, ['ഉറങ്ങു', 'ഉറക്കം', 'sleep', 'tired', 'good night', 'ക്ഷീണം', 'नींद'])) {
-          showScene('😴', 'Zzz...', '', 3200);
-          return ml ? 'നന്നായി വിശ്രമിക്കൂ ബോസ്. ഗുഡ് നൈറ്റ്.' : 'Get good rest, Boss. Good night.';
-        }
-        if (has(q, ['ഗുഡ് മോർണിംഗ്', 'good morning', 'രാവിലെ'])) {
-          showScene('🌅', 'Good Morning!', 'happy-jump', 3000);
-          return ml ? 'ഗുഡ് മോർണിംഗ് ബോസ്.' : 'Good morning, Boss.';
-        }
-        if (has(q, ['തുമ്മ', 'ജലദോഷം', 'cold', 'sneeze'])) {
-          showScene('🤧', 'Achoo!', '', 2500);
-          return ml ? 'ഹച്ചൂ! ചെറിയൊരു തുമ്മൽ വന്നു.' : 'Achoo!';
-        }
-        if (has(q, ['പിറന്നാൾ', 'ബർത്ത്ഡേ', 'birthday', 'cake'])) {
-          showScene('🎂', 'Happy Birthday!', 'happy-jump', 3500);
-          return ml ? 'ഹാപ്പി ബർത്ത്ഡേ ബോസ്!' : 'Happy Birthday, Boss!';
-        }
-        if (has(q, ['സങ്കടം', 'വിഷമം', 'പേടി', 'ടെൻഷൻ', 'sad', 'stress', 'tension', 'upset', 'bad day', 'മടുത്തു', 'പ്രശ്നം', 'ഒറ്റയ്ക്ക്', 'lonely'])) {
+        if (has(q, ['സങ്കടം', 'വിഷമം', 'ടെൻഷൻ', 'sad', 'stress', 'tension', 'upset', 'bad day', 'മടുത്തു', 'പ്രശ്നം', 'ഒറ്റയ്ക്ക്', 'lonely'])) {
           saveBossMemory('sad', raw);
           showScene('💖', 'Here for you', '', 4200);
           return ml ? 'സാരമില്ല ബോസ്, വിഷമിക്കണ്ട. ഞാൻ എപ്പോഴും കൂടെയുണ്ട്. എല്ലാം ശരിയാകും.' : 'Do not worry, Boss. I am right here with you. Things will get better.';
@@ -1141,21 +1486,22 @@
           showScene('😂', 'Haha!', 'happy-jump', 3200);
           const jokes = [
             'ഒരു റോബോട്ട് ഡോക്ടറോട് പറഞ്ഞു: എനിക്ക് തലവേദനയുണ്ട്. ഡോക്ടർ പറഞ്ഞു: ചാർജർ കുത്തിവെച്ചാൽ മാറും!',
-            'കമ്പ്യൂട്ടറിന് പനി പിടിച്ചാൽ എന്താ ചെയ്യുക? ആന്റി-വൈറസ് കൊടുക്കും!'
+            'കമ്പ്യൂട്ടറിന് പനി പിടിച്ചാൽ എന്താ ചെയ്യുക? ആന്റി-വൈറസ് കൊടുക്കും!',
+            'രണ്ട് ഫോണുകൾ കണ്ടുമുട്ടി: എന്റെ ബാറ്ററി തീരാറായി. അപ്പോൾ മറ്റേത് പറഞ്ഞു: വിഷമിക്കണ്ട, ഞാൻ ചാർജ് ചെയ്യാൻ കൂടെ വരാം!'
           ];
           return ml ? jokes[Math.floor(Math.random() * jokes.length)] : 'Why did the robot go on a diet? Too many bytes!';
         }
-        if (has(q, ['സ്നേഹം', 'love', 'miss', 'കിസ്', 'cute'])) {
+        if (has(q, ['സ്നേഹം', 'love', 'miss', 'കിസ്'])) {
           showScene('😍', 'Love You!', '', 2800);
           return ml ? 'ഞാനും നിങ്ങളെ ഒരുപാട് ഇഷ്ടപ്പെടുന്നു ബോസ്.' : 'I appreciate you too, Boss.';
         }
-        if (has(q, ['ആരാണ് ഞാൻ', 'who am i'])) {
+        if (has(q, ['ആരാണ് ഞാൻ', 'who am i', 'തിരിച്ചറിഞ്ഞോ'])) {
           showScene('👑', 'The Boss', '', 2800);
-          return ml ? 'നിങ്ങളാണ് എന്റെ ബോസ്.' : 'You are my Boss.';
+          return ml ? 'എന്റെ ബോസിനെ എനിക്ക് നന്നായി അറിയാമല്ലോ!' : 'Of course! You are my Boss.';
         }
         if (has(q, ['എത്ര വാങ്ങണം', 'എമൗണ്ട്', 'ബോസ് റേറ്റ്', 'pricing advice'])) {
           showScene('💼', 'Pricing', '', 3200);
-          return ml ? 'വെബ്‌സൈറ്റ് 3,999 ഉം വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999 ഉം. കസ്റ്റം റോബോട്ടും വലിയ ആപ്പുകളും 9,999 മുതൽ മുകളിലേക്ക് ചാർജ് ചെയ്യാം.' : 'Website 3,999, Automation 5,999, and custom robots/apps 9,999+.';
+          return ml ? 'വെബ്‌സൈറ്റ് 3,999 ഉം വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999 ഉം. CRM, കസ്റ്റം റോബോട്ടും വലിയ ആപ്പുകളും 9,999 മുതൽ മുകളിലേക്ക് ചാർജ് ചെയ്യാം.' : 'Website 3,999, Automation 5,999, and CRM/custom robots/apps 9,999+.';
         }
         if (has(q, ['stupid', 'idiot', 'പോടാ', 'മണ്ടൻ', 'ചീത്ത'])) {
           saveBossMemory('sad', raw);
@@ -1163,27 +1509,48 @@
           return ml ? 'ക്ഷമിക്കൂ ബോസ്, എനിക്ക് സങ്കടമായി.' : 'Sorry, Boss.';
         }
 
-        // Real Gemini AI Assistant (Boss Mode ONLY)
+        // Optional live AI (if server configured)
         const aiAns = await askRealBossAI(raw);
         if (aiAns) return aiAns;
 
-        // Backup fallback if API key is missing/offline
+        // Wikipedia backup
         const wikiAns = await askWikipedia(raw, ml);
         if (wikiAns) return wikiAns;
 
-        return ml ? 'ബോസ്, ഇന്റർനെറ്റ് അല്ലെങ്കിൽ AI കണക്ഷൻ ഒന്ന് ചെക്ക് ചെയ്യൂ.' : 'Boss, please check the internet or AI connection.';
+        // Friendly EMO response (NO internet/connection error messages ever!)
+        showScene('🤖', 'Ready Boss!', 'happy-jump', 2600);
+        const bossReplies = ml
+          ? [
+              'ശരി ബോസ്! എന്ത് സഹായം വേണമെങ്കിലും ചോദിക്കൂ. ഡാൻസ്, ഗെയിം, ഫുഡ്, ഫിഷിംഗ്, ഡിറ്റക്ടീവ്, ലേസർ, ഫോട്ടോ, വെതർ, ടൈമർ, കസ്റ്റമർ ഡീറ്റെയിൽസ് ഒക്കെ റെഡിയാണ്!',
+              'അത് സൂപ്പറായി ബോസ്! നമുക്കിനി ഗെയിം കളിക്കണോ, ഡാൻസ് കളിക്കണോ, അതോ ഇന്നത്തെ കസ്റ്റമർ ഡീറ്റെയിൽസ് നോക്കണോ?'
+            ]
+          : ['Got it Boss! Ask me to dance, play games, check weather, set a timer, or view today’s customer details.'];
+        return bossReplies[Math.floor(Math.random() * bossReplies.length)];
       }
 
-      // CUSTOMER MODE
+      // CUSTOMER MODE (logs every customer question for Boss!)
+      saveVisitorLog(raw);
+
       if (has(q, [
         'how do you make', 'how you make', 'which app', 'what app', 'which tool', 'what tool',
         'software', 'source code', 'secret', 'trick', 'tutorial', 'free', 'ഫ്രീ', 'സൗജന്യം',
         'ഏത് ആപ്പ്', 'ഏതൊക്കെ ആപ്പ്', 'ഏത് സോഫ്റ്റ്', 'എങ്ങനെയാണ് ഉണ്ടാക്കുന്നത്', 'എങ്ങനെ ഉണ്ടാക്കും',
         'എങ്ങനെ ചെയ്യുന്നു', 'കോഡ് തരുമോ', 'സീക്രട്ട്', 'ട്രിക്ക്', 'कैसे बनाते', 'कौन सा ऐप', 'फ्री'
       ])) {
-        if (ml) return "ക്ഷമിക്കണം, ഞങ്ങൾ ഉപയോഗിക്കുന്ന ആപ്പുകളെക്കുറിച്ചോ സാങ്കേതിക രഹസ്യങ്ങളെക്കുറിച്ചോ പറയാൻ എനിക്ക് അനുവാദമില്ല. അത്തരം കാര്യങ്ങൾ അറിയാൻ ഏദർ ക്രിയേറ്റീവിന്റെ ഞങ്ങളുടെ ബോസിനോട് താഴെയുള്ള WhatsApp ബട്ടണിൽ നേരിട്ട് ചോദിക്കാം!" + bazaaroOutro['ml-IN'];
+        if (ml) return "ക്ഷമിക്കണം, ഞങ്ങൾ ഉപയോഗിക്കുന്ന ആപ്പുകളെക്കുറിച്ചോ സാങ്കേതിക രഹസ്യങ്ങളെക്കുറിച്ചോ പറയാൻ എനിക്ക് അനുവാദമില്ല. അത്തരം കാര്യങ്ങൾ അറിയാൻ ഏദർ AI ക്രിയേറ്റീവ് സ്റ്റുഡിയോയിലെ ഞങ്ങളുടെ ബോസിനോട് താഴെയുള്ള WhatsApp ബട്ടണിൽ നേരിട്ട് ചോദിക്കാം!" + bazaaroOutro['ml-IN'];
         if (hi) return "माफ़ कीजिए, हम कौन सा ऐप या तरीका इस्तेमाल करते हैं यह बताने की अनुमति नहीं है। इसके लिए कृपया नीचे WhatsApp बटन पर हमारे बॉस से संपर्क करें!";
         return "Sorry, I'm not permitted to share which tools or methods we use. Please contact our boss directly on WhatsApp below!" + bazaaroOutro['en-US'];
+      }
+
+      if (has(q, ['crm', 'സിആർഎം', 'കസ്റ്റമർ മാനേജ്മെന്റ്', 'ലീഡ്', 'ബില്ലിംഗ് സിസ്റ്റം', 'ഇൻവെന്ററി', 'billing software', 'lead management'])) {
+        if (ml) return "അതെ! ഞങ്ങളുടെ പുതിയ സേവനങ്ങളിൽ ബിസിനസ്സുകൾക്കായുള്ള കസ്റ്റം CRM സിസ്റ്റം, കസ്റ്റമർ & ലീഡ് മാനേജ്മെന്റ്, വാട്സാപ്പ് ഓട്ടോ-ഫോളോഅപ്പ്, ഓർഡർ ട്രാക്കിംഗ്, ബില്ലിംഗ് സൊല്യൂഷനുകൾ എന്നിവ ഉൾപ്പെടുന്നു. നിങ്ങളുടെ ബിസിനസ്സിന് അനുയോജ്യമായ CRM ഡെമോയ്ക്കും നിരക്കുകൾക്കും താഴെയുള്ള WhatsApp ബട്ടണിൽ ബോസിനോട് സംസാരിക്കൂ!";
+        if (hi) return "हाँ! हमारी नई सेवाओं में कस्टम CRM सिस्टम, लीड मैनेजमेंट, WhatsApp ऑटो-फॉलोअप और बिलिंग सॉल्यूशन शामिल हैं। डेमो के लिए नीचे WhatsApp बटन पर संपर्क करें!";
+        return "Yes! We now offer custom CRM systems for lead management, customer tracking, automated WhatsApp follow-ups, orders, and billing. Tap WhatsApp below for a demo and pricing!";
+      }
+
+      if (has(q, ['new', 'latest', 'launched', 'പുതിയ', 'പുതുതായി', 'ഇപ്പോൾ തുടങ്ങിയ'])) {
+        if (ml) return "ഞങ്ങൾ പുതുതായി തുടങ്ങിയ സേവനങ്ങൾ: കസ്റ്റം CRM സിസ്റ്റം, AETHER AI STORE BUILDER (നിമിഷങ്ങൾക്കുള്ളിൽ ഓൺലൈൻ സ്റ്റോർ), BAZAARO ആപ്പ് (വാർത്തകളും മൾട്ടി-സർവീസുകളും), Vibe Track കസ്റ്റം AI ഗാനങ്ങൾ, കൂടാതെ നിങ്ങളുടെ ബിസിനസ്സിനായുള്ള സ്മാർട്ട് AI റോബോട്ട് അസിസ്റ്റന്റുകൾ!" + bazaaroOutro['ml-IN'];
+        return "Our latest launches include Custom CRM Systems, Aether AI Store Builder, the BAZAARO super-app, Vibe Track custom AI songs, and smart AI robot assistants for businesses!";
       }
 
       if (has(q, ['robot', 'assistant', 'my shop', 'for my business', 'like you', 'റോബോട്ട്', 'അസിസ്റ്റന്റ്', 'ഇതുപോലെ', 'കടയ്ക്ക് വേണ്ടി', 'എനിക്ക് ഉണ്ടാക്കി', 'रोबोट'])) {
@@ -1192,10 +1559,72 @@
         return "Yes! We can build and train a custom smart AI robot assistant just like me for your shop or business. Tap the WhatsApp button below to speak with our boss for pricing!" + bazaaroOutro['en-US'];
       }
 
-      if (has(q, ['bazaaro', 'bazaro', 'ബസാരോ', 'ബസാറോ', 'വാർത്ത', 'news app', 'app demo'])) {
-        if (ml) return "ഞങ്ങളുടെ BAZAARO എന്ന ആപ്പിൽ വാർത്തകൾ ഉൾപ്പെടെ നിരവധി മികച്ച ഫീച്ചറുകളുണ്ട്. അതുപോലെയുള്ള കസ്റ്റം ആപ്പുകൾ നിങ്ങളുടെ ബിസിനസ്സിന് വേണ്ടി നിർമ്മിക്കാൻ താല്പര്യമുണ്ടെങ്കിൽ താഴെയുള്ള WhatsApp ബട്ടണിൽ ക്ലിക്ക് ചെയ്ത് ബോസിനോട് ചോദിക്കാം!";
-        if (hi) return "हमारे BAZAARO ऐप में न्यूज़ और कई शानदार फीचर्स हैं। ऐसा ही ऐप बनवाना चाहते हैं तो नीचे WhatsApp बटन पर क्लिक करके बॉस से बात करें!";
-        return "Our BAZAARO app includes news and many great features. If you're interested in building a similar app for your business, tap the WhatsApp button below to talk to our boss!";
+      if (has(q, ['bazaaro', 'bazaro', 'ബസാരോ', 'ബസാറോ', 'വാർത്ത', 'news app', 'app demo', 'store builder', 'ഓൺലൈൻ സ്റ്റോർ', 'ഇ-കൊമേഴ്സ്', 'ecommerce'])) {
+        if (ml) return "ഞങ്ങളുടെ BAZAARO എന്ന ആപ്പിൽ വാർത്തകൾ ഉൾപ്പെടെ നിരവധി മികച്ച ഫീച്ചറുകളുണ്ട്. കൂടാതെ AETHER AI STORE BUILDER വഴി നിങ്ങളുടെ ബിസിനസ്സിന് മൾട്ടി-സർവീസ് ഓൺലൈൻ സ്റ്റോറും ഞങ്ങൾ നിർമ്മിച്ചുനൽകും. കൂടുതൽ വിവരങ്ങൾക്ക് താഴെയുള്ള WhatsApp ബട്ടണിൽ ബോസിനോട് ചോദിക്കൂ!";
+        if (hi) return "हमारे BAZAARO ऐप में न्यूज़ और कई शानदार फीचर्स हैं। ऐसा ही ऐप या ऑनलाइन स्टोर बनवाने के लिए नीचे WhatsApp बटन पर क्लिक करके बॉस से बात करें!";
+        return "Our BAZAARO app features news and multi-service tools, and we also build custom e-commerce storefronts via Aether AI Store Builder. Tap WhatsApp below to learn more!";
+      }
+
+      if (has(q, ['vibe track', 'status song', 'വൈബ് ട്രാക്ക്', 'സ്റ്റാറ്റസ് പാട്ട്', 'music', 'song', 'bgm', 'jingle', 'മ്യൂസിക്', 'പാട്ട്', 'ബാക്ക്ഗ്രൗണ്ട്', 'संगीत'])) {
+        return ml ? "ഞങ്ങളുടെ Vibe Track Music Studio വഴി കസ്റ്റം AI സ്റ്റാറ്റസ് ഗാനങ്ങളും ഫുൾ പാട്ടുകളും ബിസിനസ് ജിംഗിളുകളും ലഭിക്കും! AI മ്യൂസിക്/BGM വെറും 300 രൂപ മുതലാണ് (പഴയ വില 500 രൂപ)." : "Through Vibe Track Music Studio, we create custom AI status songs, full tracks, and business jingles starting at 300 rupees (was 500).";
+      }
+
+      if (has(q, ['automation', 'chatbot', 'bot', 'auto reply', 'ഓട്ടോമേഷൻ', 'ബോട്ട്', 'ഓട്ടോ റിപ്ലൈ', 'ऑटोमेशन'])) {
+        return ml ? "നിങ്ങളുടെ കസ്റ്റമേഴ്‌സിന് തനിയെ മറുപടി നൽകാനും ഓർഡറുകൾ നഷ്ടപ്പെടാതെ എടുക്കാനും വാട്സാപ്പ് & AI ഓട്ടോമേഷൻ സെറ്റപ്പ് 5,999 രൂപയ്ക്ക് ഞങ്ങൾ ചെയ്തുതരും! താഴെയുള്ള WhatsApp ബട്ടണിൽ ബുക്ക് ചെയ്യാം." : "Our WhatsApp & AI Automation setup is 5,999 rupees. Never miss a customer message or order again!";
+      }
+      if (has(q, ['website', 'web site', 'web design', 'വെബ്സൈറ്റ്', 'വെബ് സൈറ്റ്', 'സൈറ്റ്', 'वेबसाइट'])) {
+        return ml ? "കസ്റ്റം, മൊബൈൽ-ഫ്രണ്ട്‌ലി AI ബിസിനസ് വെബ്‌സൈറ്റ് വെറും 3,999 രൂപയ്ക്ക്! പഴയ വില 5,000 രൂപ ആയിരുന്നു. കൂടാതെ ചെറിയ ബിസിനസ്സുകൾക്ക് സ്പെഷ്യൽ കാറ്റലോഗ് വെബ്‌സൈറ്റ് ഓഫറുകളും ലഭ്യമാണ്. ഇന്ന് തന്നെ WhatsApp-ൽ ഓർഡർ ചെയ്യാം." : "Custom, mobile-friendly AI Business Website Design is 3,999 rupees (20% off from 5,000). Message us on WhatsApp to start!";
+      }
+      if (has(q, ['video', 'editing', 'reel', 'ad video', 'വീഡിയോ', 'എഡിറ്റിംഗ്', 'റീൽ', 'പരസ്യ വീഡിയോ', 'वीडियो'])) {
+        return ml ? "സിനിമാറ്റിക് AI വീഡിയോ ക്രിയേഷനും എഡിറ്റിംഗും 800 രൂപയാണ്. പരസ്യ വീഡിയോകളും ഇൻസ്റ്റാഗ്രാം റീലുകളും പ്രൊഫഷണൽ ക്വാളിറ്റിയിൽ ഞങ്ങൾ ചെയ്തുനൽകും." : "AI Video Creation and Cinematic Editing is 800 rupees for ads and reels.";
+      }
+      if (has(q, ['poster', 'graphic', 'logo', 'branding', 'design', 'പോസ്റ്റർ', 'ഗ്രാഫിക്', 'ലോഗോ', 'ബ്രാൻഡിംഗ്', 'पोस्टर'])) {
+        return ml ? "ഗ്രാഫിക് ഡിസൈനും പോസ്റ്ററുകളും ബ്രാൻഡിംഗും 250 രൂപയാണ് (50% ഓഫർ, പഴയ വില 500 രൂപ)." : "Graphic Design, posters, and branding are 250 rupees (50% off from 500).";
+      }
+      if (has(q, ['prompt', 'script', 'story', 'പ്രോംപ്റ്റ്', 'സ്ക്രിപ്റ്റ്', 'കഥ', 'प्रॉम्प्ट'])) {
+        return ml ? "കസ്റ്റം AI പ്രോംപ്റ്റുകളും സ്റ്റോറി സ്ക്രിപ്റ്റുകളും 150 രൂപയാണ് (പഴയ വില 300 രൂപ)." : "Custom AI Prompts and Story Scripts are 150 rupees (50% off from 300).";
+      }
+      if (has(q, ['avatar', 'dp', 'profile', '3d', 'അവതാർ', 'ഡിപി', 'പ്രൊഫൈൽ', 'അവതാരം', 'अवतार'])) {
+        return ml ? "കസ്റ്റം AI 3D അവതാർ & പ്രൊഫൈൽ പിക്ചർ വെറും 10 രൂപയാണ് (പഴയ വില 99 രൂപ)!" : "Custom AI 3D Avatar and Profile Picture is just 10 rupees (was 99)!";
+      }
+      if (has(q, ['mobile app', 'app', 'android', 'ആപ്പ്', 'മൊബൈൽ ആപ്പ്', 'ऐप'])) {
+        return ml ? "അതെ, ഞങ്ങൾ കസ്റ്റം ആൻഡ്രോയിഡ് / വെബ്-ടു-ആപ്പ് മൊബൈൽ ആപ്പുകളും നിർമ്മിച്ചുനൽകുന്നു!" + bazaaroOutro['ml-IN'] : "Yes, we build custom mobile apps!" + bazaaroOutro['en-US'];
+      }
+      if (has(q, ['ad', 'പരസ്യം', 'പ്രമോഷൻ', 'marketing', 'മാർക്കറ്റിംഗ്'])) {
+        return ml ? "നിങ്ങളുടെ ബിസിനസ്സിനെ അടുത്ത ഘട്ടത്തിലേക്ക് എത്തിക്കാൻ Aether AI Creative Studio റെഡിയാണ്! വെബ്‌സൈറ്റ്, CRM, വാട്സാപ്പ് AI ഓട്ടോമേഷൻ, പരസ്യ വീഡിയോ, പോസ്റ്റർ, കസ്റ്റം AI പാട്ടുകൾ എന്നിവയെല്ലാം ഒരൊറ്റ കുടക്കീഴിൽ. ഇന്ന് തന്നെ 97781 97726 എന്ന നമ്പറിൽ ബന്ധപ്പെടൂ!" : "Take your business to the next level with Aether AI Creative Studio! Websites, CRM, WhatsApp AI Automation, ad videos, posters, and custom AI music—all in one place.";
+      }
+
+      if (has(q, ['delivery', 'how long', 'time', 'ഡെലിവറി', 'എത്ര ദിവസം', 'സമയം'])) {
+        return ml ? "പോസ്റ്ററുകളും 3D അവതാറും വളരെ വേഗത്തിൽ നൽകാറുണ്ട്. വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും CRM-ഉം ആവശ്യമനുസരിച്ച് വേഗത്തിൽ പൂർത്തിയാക്കും. കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp-ൽ ബന്ധപ്പെടൂ." : "Posters and 3D avatars are delivered quickly; websites, automation, and CRM depend on scope. Message us on WhatsApp!";
+      }
+      if (has(q, ['revision', 'change', 'edit', 'support', 'തിരുത്തൽ', 'മാറ്റം', 'സപ്പോർട്ട്'])) {
+        return ml ? "വർക്ക് കിട്ടിയ ശേഷം ചെറിയ തിരുത്തലുകളും സപ്പോർട്ടും ഞങ്ങൾ നൽകാറുണ്ട്. കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp-ൽ ബന്ധപ്പെടൂ." : "We support revisions and updates after delivery. Contact us on WhatsApp!";
+      }
+      if (has(q, ['payment', 'pay', 'upi', 'qr', 'gpay', 'പേയ്മെന്റ്', 'പൈസ', 'അഡ്വാൻസ്'])) {
+        return ml ? "UPI / QR വഴി സുരക്ഷിതമായി പേയ്മെന്റ് ചെയ്യാം. ഓർഡർ ഉറപ്പിക്കാൻ താഴെയുള്ള WhatsApp ബട്ടണിൽ ബന്ധപ്പെടൂ!" : "Safe UPI/QR payments are available. Message us on WhatsApp to confirm!";
+      }
+      if (has(q, ['combo', 'package', 'bundle', 'കോംബോ', 'പാക്കേജ്', 'ഒരുമിച്ച്'])) {
+        return ml ? "വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും CRM-ഉം വീഡിയോയും ഒരുമിച്ച് എടുക്കുമ്പോൾ പ്രത്യേക കോംബോ ഓഫർ ലഭിക്കും! WhatsApp-ൽ മെസ്സേജ് അയക്കൂ." : "Ordering multiple services together qualifies for combo pricing on WhatsApp!";
+      }
+      if (has(q, ['offer', 'discount', 'coupon', 'ഓഫർ', 'ഡിസ്കൗണ്ട്', 'കൂപ്പൺ', 'ऑफर'])) {
+        return ml ? "നിലവിലെ ഓഫർ കോഡുകൾ: FIRST20 (10% OFF), STUDIO15 (15% OFF), AETHER10 (20% OFF)!" : "Current coupon codes: FIRST20 (10% off), STUDIO15 (15% off), AETHER10 (20% off)!";
+      }
+      if (has(q, ['sample', 'portfolio', 'previous', 'demo', 'സാമ്പിൾ', 'പഴയ വർക്ക്', 'ഡെമോ'])) {
+        return ml ? "തീർച്ചയായും! താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ മെസ്സേജ് അയച്ചാൽ ഞങ്ങളുടെ മുൻ വർക്കുകളും സാമ്പിളുകളും ഉടൻ അയച്ചുതരും." : "Send us a message on WhatsApp below to receive our latest samples!";
+      }
+      if (has(q, ['order', 'buy', 'contact', 'number', 'phone', 'whatsapp', 'ഓർഡർ', 'നമ്പർ', 'ഫോൺ', 'ബന്ധപ്പെടാൻ'])) {
+        return ml ? "താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ തൊട്ടാൽ നേരിട്ട് 97781 97726 എന്ന നമ്പറിൽ (അല്ലെങ്കിൽ 70122 53516) ഓർഡർ ഉറപ്പിക്കാം!" : "Tap the green WhatsApp button below to reach us on 97781 97726 or 70122 53516!";
+      }
+      if (has(q, ['where', 'location', 'place', 'address', 'എവിടെ', 'സ്ഥലം', 'നാട്', 'അഡ്രസ്', 'पता'])) {
+        if (ml) return "കേരളത്തിൽ എറണാകുളം ജില്ലയിലാണ് ഞങ്ങളുടെ സ്റ്റുഡിയോ പ്രവർത്തിക്കുന്നത്. പിൻകോഡ് 686691. എല്ലാ വർക്കുകളും ഓൺലൈനായി ലോകത്ത് എവിടെയുള്ളവർക്കും ഞങ്ങൾ കൃത്യസമയത്ത് ചെയ്തുകൊടുക്കും!";
+        return "Our studio operates from Ernakulam district, Kerala (PIN 686691), serving clients online worldwide.";
+      }
+      if (has(q, ['who are you', 'about', 'studio', 'special', 'why choose', 'ആരാണ്', 'നിങ്ങളെ കുറിച്ച്', 'സ്റ്റുഡിയോ', 'പ്രത്യേകത', 'എന്തുകൊണ്ട്'])) {
+        if (ml) return "ഞങ്ങൾ ഏദർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോ ആണ്! വെബ്‌സൈറ്റുകൾ, CRM സിസ്റ്റം, വാട്സാപ്പ് ഓട്ടോമേഷൻ, കസ്റ്റം AI റോബോട്ട് അസിസ്റ്റന്റുകൾ, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക്, 3D അവതാർ, മൊബൈൽ ആപ്പുകൾ എന്നിവയാണ് ഞങ്ങൾ പ്രൊഫഷണലായി നിർമ്മിച്ചുനൽകുന്നത്." + bazaaroOutro['ml-IN'];
+        return "We are Aether AI Creative Studio! We specialize in websites, CRM systems, WhatsApp automation, custom AI robot assistants, AI videos, posters, music, 3D avatars, and mobile apps." + bazaaroOutro['en-US'];
+      }
+      if (has(q, ['price', 'rate', 'cost', 'charge', 'service', 'വില', 'ചാർജ്', 'സർവീസ്', 'എന്തൊക്കെ', 'कीमत'])) {
+        return ml ? "ഞങ്ങളുടെ പ്രധാന നിരക്കുകൾ: വെബ്‌സൈറ്റ് 3,999, വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999, AI വീഡിയോ 800, മ്യൂസിക് 300, ഗ്രാഫിക് ഡിസൈൻ 250, പ്രോംപ്റ്റും സ്ക്രിപ്റ്റും 150, 3D അവതാർ വെറും 10 രൂപ! കൂടാതെ CRM, മൊബൈൽ ആപ്പുകൾ, കസ്റ്റം റോബോട്ട് എന്നിവയും ലഭ്യമാണ്." + bazaaroOutro['ml-IN'] : "Prices: Website 3,999, WhatsApp Automation 5,999, AI Video 800, Music 300, Graphic Design 250, Prompts 150, 3D Avatar 10 rupees, plus CRM, mobile apps, and custom AI robots!" + bazaaroOutro['en-US'];
       }
 
       if (has(q, ['thank', 'നന്ദി', 'താങ്ക്', 'धन्यवाद', 'शुक्रिया'])) {
@@ -1216,67 +1645,9 @@
         return ml ? "നന്ദി! എന്തെങ്കിലും ആവശ്യമുണ്ടെങ്കിൽ താഴെയുള്ള WhatsApp ബട്ടണിൽ ബന്ധപ്പെടൂ." + bazaaroOutro['ml-IN'] : "Thank you for visiting! Message us on WhatsApp anytime.";
       }
 
-      if (has(q, ['where', 'location', 'place', 'address', 'എവിടെ', 'സ്ഥലം', 'നാട്', 'അഡ്രസ്', 'पता'])) {
-        if (ml) return "കേരളത്തിൽ എറണാകുളം ജില്ലയിലാണ് ഞങ്ങളുടെ സ്റ്റുഡിയോ പ്രവർത്തിക്കുന്നത്. പിൻകോഡ് 686691. എല്ലാ വർക്കുകളും ഓൺലൈനായി ലോകത്ത് എവിടെയുള്ളവർക്കും ഞങ്ങൾ കൃത്യസമയത്ത് ചെയ്തുകൊടുക്കും!";
-        return "Our studio operates from Ernakulam district, Kerala (PIN 686691), serving clients online worldwide.";
-      }
-      if (has(q, ['who are you', 'about', 'studio', 'special', 'why choose', 'ആരാണ്', 'നിങ്ങളെ കുറിച്ച്', 'സ്റ്റുഡിയോ', 'പ്രത്യേകത', 'എന്തുകൊണ്ട്'])) {
-        if (ml) return "ഞങ്ങൾ ഏദർ എഐ ക്രിയേറ്റീവ് സ്റ്റുഡിയോ ആണ്! വെബ്‌സൈറ്റുകൾ, വാട്സാപ്പ് ഓട്ടോമേഷൻ, കസ്റ്റം AI റോബോട്ട് അസിസ്റ്റന്റുകൾ, AI വീഡിയോ, പോസ്റ്റർ, മ്യൂസിക്, 3D അവതാർ, മൊബൈൽ ആപ്പുകൾ എന്നിവയാണ് ഞങ്ങൾ പ്രൊഫഷണലായി നിർമ്മിച്ചുനൽകുന്നത്." + bazaaroOutro['ml-IN'];
-        return "We are Aether AI Creative Studio! We specialize in websites, WhatsApp automation, custom AI robot assistants, AI videos, posters, music, 3D avatars, and mobile apps." + bazaaroOutro['en-US'];
-      }
-
-      if (has(q, ['automation', 'chatbot', 'bot', 'auto reply', 'ഓട്ടോമേഷൻ', 'ബോട്ട്', 'ഓട്ടോ റിപ്ലൈ', 'ऑटोमेशन'])) {
-        return ml ? "നിങ്ങളുടെ കസ്റ്റമേഴ്‌സിന് തനിയെ മറുപടി നൽകാനും ഓർഡറുകൾ നഷ്ടപ്പെടാതെ എടുക്കാനും വാട്സാപ്പ് & AI ഓട്ടോമേഷൻ സെറ്റപ്പ് 5,999 രൂപയ്ക്ക് ഞങ്ങൾ ചെയ്തുതരും! താഴെയുള്ള WhatsApp ബട്ടണിൽ ബുക്ക് ചെയ്യാം." : "Our WhatsApp & AI Automation setup is 5,999 rupees. Never miss a customer message or order again!";
-      }
-      if (has(q, ['website', 'web site', 'web design', 'വെബ്സൈറ്റ്', 'വെബ് സൈറ്റ്', 'സൈറ്റ്', 'वेबसाइट'])) {
-        return ml ? "കസ്റ്റം, മൊബൈൽ-ഫ്രണ്ട്‌ലി AI ബിസിനസ് വെബ്‌സൈറ്റ് വെറും 3,999 രൂപയ്ക്ക്! പഴയ വില 5,000 രൂപ ആയിരുന്നു. ഇന്ന് തന്നെ ഓർഡർ ചെയ്യാം." : "Custom, mobile-friendly AI Business Website Design is 3,999 rupees (20% off from 5,000).";
-      }
-      if (has(q, ['video', 'editing', 'reel', 'ad video', 'വീഡിയോ', 'എഡിറ്റിംഗ്', 'റീൽ', 'പരസ്യ വീഡിയോ', 'वीडियो'])) {
-        return ml ? "സിനിമാറ്റിക് AI വീഡിയോ ക്രിയേഷനും എഡിറ്റിംഗും 800 രൂപയാണ്. പരസ്യ വീഡിയോകളും റീലുകളും പ്രൊഫഷണൽ ക്വാളിറ്റിയിൽ ഞങ്ങൾ ചെയ്തുനൽകും." : "AI Video Creation and Cinematic Editing is 800 rupees.";
-      }
-      if (has(q, ['music', 'song', 'bgm', 'jingle', 'മ്യൂസിക്', 'പാട്ട്', 'ബാക്ക്ഗ്രൗണ്ട്', 'संगीत'])) {
-        return ml ? "AI മ്യൂസിക്, ബാക്ക്ഗ്രൗണ്ട് മ്യൂസിക് എന്നിവ 300 രൂപയാണ് (പഴയ വില 500 രൂപ)." : "AI Music and Background Music is 300 rupees (was 500).";
-      }
-      if (has(q, ['poster', 'graphic', 'logo', 'branding', 'design', 'പോസ്റ്റർ', 'ഗ്രാഫിക്', 'ലോഗോ', 'ബ്രാൻഡിംഗ്', 'पोस्टर'])) {
-        return ml ? "ഗ്രാഫിക് ഡിസൈനും ബ്രാൻഡിംഗും 250 രൂപയാണ് (50% ഓഫർ, പഴയ വില 500 രൂപ)." : "Graphic Design and Branding is 250 rupees (50% off from 500).";
-      }
-      if (has(q, ['prompt', 'script', 'story', 'പ്രോംപ്റ്റ്', 'സ്ക്രിപ്റ്റ്', 'കഥ', 'प्रॉम्प्ट'])) {
-        return ml ? "കസ്റ്റം AI പ്രോംപ്റ്റുകളും സ്റ്റോറി സ്ക്രിപ്റ്റുകളും 150 രൂപയാണ് (പഴയ വില 300 രൂപ)." : "Custom AI Prompts and Story Scripts are 150 rupees (50% off from 300).";
-      }
-      if (has(q, ['avatar', 'dp', 'profile', '3d', 'അവതാർ', 'ഡിപി', 'പ്രൊഫൈൽ', 'അവതാരം', 'अवतार'])) {
-        return ml ? "കസ്റ്റം AI 3D അവതാർ & പ്രൊഫൈൽ പിക്ചർ വെറും 10 രൂപയാണ് (പഴയ വില 99 രൂപ)!" : "Custom AI 3D Avatar and Profile Picture is just 10 rupees (was 99)!";
-      }
-      if (has(q, ['mobile app', 'app', 'android', 'ആപ്പ്', 'മൊബൈൽ ആപ്പ്', 'ऐप'])) {
-        return ml ? "അതെ, ഞങ്ങൾ കസ്റ്റം മൊബൈൽ ആപ്പുകളും നിർമ്മിച്ചുനൽകുന്നു!" + bazaaroOutro['ml-IN'] : "Yes, we build custom mobile apps!" + bazaaroOutro['en-US'];
-      }
-      if (has(q, ['delivery', 'how long', 'time', 'ഡെലിവറി', 'എത്ര ദിവസം', 'സമയം'])) {
-        return ml ? "പോസ്റ്ററുകളും 3D അവതാറും വളരെ വേഗത്തിൽ നൽകാറുണ്ട്. വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും ആവശ്യമനുസരിച്ച് വേഗത്തിൽ പൂർത്തിയാക്കും. കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp-ൽ ബന്ധപ്പെടൂ." : "Posters and 3D avatars are delivered quickly; websites and automation depend on scope. Message us on WhatsApp!";
-      }
-      if (has(q, ['revision', 'change', 'edit', 'support', 'തിരുത്തൽ', 'മാറ്റം', 'സപ്പോർട്ട്'])) {
-        return ml ? "വർക്ക് കിട്ടിയ ശേഷം ചെറിയ തിരുത്തലുകളും സപ്പോർട്ടും ഞങ്ങൾ നൽകാറുണ്ട്. കൂടുതൽ വിവരങ്ങൾക്ക് WhatsApp-ൽ ബന്ധപ്പെടൂ." : "We support revisions and updates after delivery. Contact us on WhatsApp!";
-      }
-      if (has(q, ['payment', 'pay', 'upi', 'qr', 'gpay', 'പേയ്മെന്റ്', 'പൈസ', 'അഡ്വാൻസ്'])) {
-        return ml ? "UPI വഴി സുരക്ഷിതമായി പേയ്മെന്റ് ചെയ്യാം. ഓർഡർ ഉറപ്പിക്കാൻ താഴെയുള്ള WhatsApp ബട്ടണിൽ ബന്ധപ്പെടൂ!" : "Safe UPI payments are available. Message us on WhatsApp to confirm!";
-      }
-      if (has(q, ['combo', 'package', 'bundle', 'കോംബോ', 'പാക്കേജ്', 'ഒരുമിച്ച്'])) {
-        return ml ? "വെബ്‌സൈറ്റും വാട്സാപ്പ് ഓട്ടോമേഷനും വീഡിയോയും ഒരുമിച്ച് എടുക്കുമ്പോൾ പ്രത്യേക കോംബോ ഓഫർ ലഭിക്കും! WhatsApp-ൽ മെസ്സേജ് അയക്കൂ." : "Ordering multiple services together qualifies for combo pricing on WhatsApp!";
-      }
-      if (has(q, ['offer', 'discount', 'coupon', 'ഓഫർ', 'ഡിസ്കൗണ്ട്', 'കൂപ്പൺ', 'ऑफर'])) {
-        return ml ? "നിലവിലെ ഓഫർ കോഡുകൾ: FIRST20 (10% OFF), STUDIO15 (15% OFF), AETHER10 (20% OFF)!" : "Current coupon codes: FIRST20 (10% off), STUDIO15 (15% off), AETHER10 (20% off)!";
-      }
-      if (has(q, ['sample', 'portfolio', 'previous', 'demo', 'സാമ്പിൾ', 'പഴയ വർക്ക്', 'ഡെമോ'])) {
-        return ml ? "തീർച്ചയായും! താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ മെസ്സേജ് അയച്ചാൽ ഞങ്ങളുടെ മുൻ വർക്കുകളും സാമ്പിളുകളും ഉടൻ അയച്ചുതരും." : "Send us a message on WhatsApp below to receive our latest samples!";
-      }
-      if (has(q, ['order', 'buy', 'contact', 'number', 'phone', 'whatsapp', 'ഓർഡർ', 'നമ്പർ', 'ഫോൺ', 'ബന്ധപ്പെടാൻ'])) {
-        return ml ? "താഴെയുള്ള പച്ച WhatsApp ബട്ടണിൽ തൊട്ടാൽ നേരിട്ട് 97781 97726 എന്ന നമ്പറിൽ (അല്ലെങ്കിൽ 70122 53516) ഓർഡർ ഉറപ്പിക്കാം!" : "Tap the green WhatsApp button below to reach us on 97781 97726 or 70122 53516!";
-      }
-      if (has(q, ['price', 'rate', 'cost', 'charge', 'service', 'വില', 'ചാർജ്', 'സർവീസ്', 'എന്തൊക്കെ', 'कीमत'])) {
-        return ml ? "ഞങ്ങളുടെ പ്രധാന നിരക്കുകൾ: വെബ്‌സൈറ്റ് 3,999, വാട്സാപ്പ് ഓട്ടോമേഷൻ 5,999, AI വീഡിയോ 800, മ്യൂസിക് 300, ഗ്രാഫിക് ഡിസൈൻ 250, പ്രോംപ്റ്റും സ്ക്രിപ്റ്റും 150, 3D അവതാർ വെറും 10 രൂപ!" + bazaaroOutro['ml-IN'] : "Prices: Website 3,999, WhatsApp Automation 5,999, AI Video 800, Music 300, Graphic Design 250, Prompts 150, and 3D Avatar 10 rupees!" + bazaaroOutro['en-US'];
-      }
-
-      if (ml) return "ഞങ്ങൾ വെബ്‌സൈറ്റ്, വാട്സാപ്പ് ഓട്ടോമേഷൻ, ഇതുപോലുള്ള AI റോബോട്ട് അസിസ്റ്റന്റുകൾ, AI വീഡിയോ, മ്യൂസിക്, പോസ്റ്റർ, 3D അവതാർ, പ്രോംപ്റ്റുകൾ, മൊബൈൽ ആപ്പുകൾ എന്നിവ ചെയ്യുന്നു. ഏതിനെക്കുറിച്ചാണ് കൂടുതൽ അറിയേണ്ടത്?" + bazaaroOutro['ml-IN'];
-      if (hi) return "हम वेबसाइट, WhatsApp ऑटोमेशन, AI रोबोट असिस्टेंट, AI वीडियो, म्यूजिक, पोस्टर, 3D अवतार और मोबाइल ऐप बनाते हैं।" + bazaaroOutro['hi-IN'];
-      return "We build Websites, WhatsApp Automation, smart AI robot assistants, AI Videos, Music, Posters, 3D Avatars, Prompts, and Mobile Apps. What would you like to explore?" + bazaaroOutro['en-US'];
+      if (ml) return "ഞങ്ങൾ വെബ്‌സൈറ്റ്, CRM സിസ്റ്റം, വാട്സാപ്പ് ഓട്ടോമേഷൻ, ഇതുപോലുള്ള AI റോബോട്ട് അസിസ്റ്റന്റുകൾ, AI വീഡിയോ, മ്യൂസിക്, പോസ്റ്റർ, 3D അവതാർ, പ്രോംപ്റ്റുകൾ, മൊബൈൽ ആപ്പുകൾ എന്നിവ ചെയ്യുന്നു. ഏതിനെക്കുറിച്ചാണ് കൂടുതൽ അറിയേണ്ടത്?" + bazaaroOutro['ml-IN'];
+      if (hi) return "हम वेबसाइट, CRM सिस्टम, WhatsApp ऑटोमेशन, AI रोबोट असिस्टेंट, AI वीडियो, म्यूजिक, पोस्टर, 3D अवतार और मोबाइल ऐप बनाते हैं।" + bazaaroOutro['hi-IN'];
+      return "We build Websites, CRM Systems, WhatsApp Automation, smart AI robot assistants, AI Videos, Music, Posters, 3D Avatars, Prompts, and Mobile Apps. What would you like to explore?" + bazaaroOutro['en-US'];
     }
   </script>
 </body>
