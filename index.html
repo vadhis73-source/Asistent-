@@ -553,6 +553,8 @@
     let sceneTimer = null;
     let bodyResetTimer = null;
     let tickleLock = false;
+    let restartTimer = null;
+    let isListeningActive = false;
 
     let accumulatedText = '';
     let silenceTimer = null;
@@ -736,7 +738,8 @@
         finished = true;
         isSpeaking = false;
         stage.classList.remove('speaking');
-        setTimeout(() => startListening(), 420);
+        clearTimeout(restartTimer);
+        restartTimer = setTimeout(() => startListening(), 600);
       };
 
       utter.onend = done;
@@ -747,16 +750,29 @@
     }
 
     function startListening() {
-      if (!isStarted || isSpeaking) return;
+      if (!isStarted || isSpeaking || isListeningActive) return;
       if (!SR) {
         statusBadge.innerText = 'USE GOOGLE CHROME';
         return;
       }
+      clearTimeout(restartTimer);
+      restartTimer = null;
+
       try {
+        if (recognition) {
+          recognition.onstart = null;
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
+          try { recognition.abort(); } catch (e) {}
+          recognition = null;
+        }
+
         recognition = new SR();
         recognition.lang = currentLang;
         recognition.continuous = true;
         recognition.interimResults = true;
+        isListeningActive = true;
 
         recognition.onstart = () => {
           stage.classList.add('listening');
@@ -788,26 +804,46 @@
           }
         };
 
-        recognition.onerror = () => {
-          if (!isSpeaking) setTimeout(() => startListening(), 900);
+        recognition.onerror = (event) => {
+          isListeningActive = false;
+          stage.classList.remove('listening');
+          if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+            statusBadge.innerText = 'MIC PERMISSION NEEDED';
+            return;
+          }
         };
 
         recognition.onend = () => {
+          isListeningActive = false;
           stage.classList.remove('listening');
-          if (!isSpeaking && !silenceTimer) setTimeout(() => startListening(), 500);
+          if (!isSpeaking && !silenceTimer && isStarted) {
+            clearTimeout(restartTimer);
+            restartTimer = setTimeout(() => startListening(), 1500);
+          }
         };
 
         recognition.start();
       } catch (e) {
-        setTimeout(() => startListening(), 1000);
+        isListeningActive = false;
+        clearTimeout(restartTimer);
+        restartTimer = setTimeout(() => startListening(), 1500);
       }
     }
 
     function stopListening() {
       clearTimeout(silenceTimer);
       silenceTimer = null;
+      clearTimeout(restartTimer);
+      restartTimer = null;
+      isListeningActive = false;
       if (recognition) {
-        try { recognition.onend = null; recognition.stop(); } catch (e) {}
+        try {
+          recognition.onstart = null;
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
+          recognition.stop();
+        } catch (e) {}
         recognition = null;
       }
       stage.classList.remove('listening');
@@ -843,6 +879,7 @@
       }
     }
 
+    // Hold eyes/head for 2.5s OR tap 10 times with vibration to toggle Boss Mode
     emoHead.addEventListener('pointerdown', (e) => {
       e.preventDefault();
       vibrate(20);
